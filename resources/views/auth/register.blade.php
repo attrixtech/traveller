@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Register - BharatTravel Club')
+@section('title', 'Register - thrumble.traveller Club')
 
 @section('content')
 <div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
@@ -10,7 +10,7 @@
                 <i data-lucide="user-plus" class="w-8 h-8"></i>
             </div>
             <h2 class="text-3xl font-extrabold text-slate-900 font-serif">Create Your Account</h2>
-            <p class="mt-2 text-sm text-slate-600">Join BharatTravel for exclusive vacation discounts, saved vouchers & instant booking</p>
+            <p class="mt-2 text-sm text-slate-600">Join thrumble.traveller for exclusive vacation discounts, saved vouchers & instant booking</p>
         </div>
 
         @if($errors->any())

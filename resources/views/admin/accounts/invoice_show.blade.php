@@ -45,7 +45,7 @@
 
             <div class="sm:text-right">
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Issued By (Tour Operator)</p>
-                <h3 class="font-bold text-slate-900 text-base mt-1">BharatTravel Holidays Private Limited</h3>
+                <h3 class="font-bold text-slate-900 text-base mt-1">thrumble.traveller</h3>
                 <p class="text-slate-600 mt-0.5">Connaught Place, New Delhi - 110001</p>
                 <p class="text-slate-700 font-bold mt-1">GSTIN: 07AAACB1234F1Z9 &bull; State: Delhi (07)</p>
                 <p class="text-teal-700 font-bold mt-0.5">HSN / SAC Code: 9985 (Tour Operator Services)</p>

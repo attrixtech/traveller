@@ -1,6 +1,6 @@
-# BharatTravel ERP & CRM - API & Endpoint Documentation
+# thrumble.traveller ERP & CRM - API & Endpoint Documentation
 
-This document specifies the endpoints, request/response formats, authentication, and error codes for the BharatTravel platform.
+This document specifies the endpoints, request/response formats, authentication, and error codes for the thrumble.traveller platform.
 
 ---
 
@@ -32,7 +32,7 @@ This document specifies the endpoints, request/response formats, authentication,
 ```json
 {
   "success": true,
-  "message": "You have successfully subscribed to BharatTravel secret deals & discounts!"
+  "message": "You have successfully subscribed to thrumble.traveller secret deals & discounts!"
 }
 ```
 
@@ -152,5 +152,5 @@ This document specifies the endpoints, request/response formats, authentication,
 ### 4. Export Bookings CSV
 - **Method:** `GET`
 - **URL:** `/admin/reports/bookings/csv`
-- **Response Headers:** `Content-Type: text/csv`, `Content-Disposition: attachment; filename="BharatTravel_Bookings_YYYY-MM-DD.csv"`
+- **Response Headers:** `Content-Type: text/csv`, `Content-Disposition: attachment; filename="thrumble_traveller_Bookings_YYYY-MM-DD.csv"`
 

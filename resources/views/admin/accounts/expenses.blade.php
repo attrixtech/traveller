@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Company Expenses & Disbursements | BharatTravel')
+@section('title', 'Company Expenses & Disbursements | thrumble.traveller')
 
 @section('content')
 <div class="space-y-6">

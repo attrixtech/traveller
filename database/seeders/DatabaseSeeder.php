@@ -75,7 +75,7 @@ class DatabaseSeeder extends Seeder
             'city' => 'New Delhi',
             'state' => 'Delhi',
             'phone' => '+91 11 4567 8900',
-            'email' => 'delhi@bharattravel.com',
+            'email' => 'delhi@thrumbletraveller.com',
             'address' => 'Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001',
             'is_active' => true,
         ]);
@@ -86,7 +86,7 @@ class DatabaseSeeder extends Seeder
             'city' => 'Mumbai',
             'state' => 'Maharashtra',
             'phone' => '+91 22 2890 1234',
-            'email' => 'mumbai@bharattravel.com',
+            'email' => 'mumbai@thrumbletraveller.com',
             'address' => 'Unit 302, Maker Chambers V, Nariman Point, Mumbai - 400021',
             'is_active' => true,
         ]);
@@ -97,9 +97,9 @@ class DatabaseSeeder extends Seeder
         $deptAccounts = Department::firstOrCreate(['code' => 'ACC'], ['name' => 'Accounts & Taxation', 'code' => 'ACC']);
 
         // 4. Core Users
-        $superAdminUser = User::firstOrCreate(['email' => 'admin@bharattravel.com'], [
+        $superAdminUser = User::firstOrCreate(['email' => 'admin@thrumbletraveller.com'], [
             'name' => 'Vikramaditya Singhania',
-            'email' => 'admin@bharattravel.com',
+            'email' => 'admin@thrumbletraveller.com',
             'password' => Hash::make('password'),
             'phone' => '+91 98100 12345',
             'role' => 'super_admin',
@@ -109,9 +109,9 @@ class DatabaseSeeder extends Seeder
         ]);
         $superAdminUser->roles()->sync([$superAdminRole->id]);
 
-        $salesUser = User::firstOrCreate(['email' => 'sales@bharattravel.com'], [
+        $salesUser = User::firstOrCreate(['email' => 'sales@thrumbletraveller.com'], [
             'name' => 'Ananya Deshmukh',
-            'email' => 'sales@bharattravel.com',
+            'email' => 'sales@thrumbletraveller.com',
             'password' => Hash::make('password'),
             'phone' => '+91 98200 54321',
             'role' => 'staff',
@@ -918,7 +918,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Dr. Arvind Swaminathan',
             'designation_or_city' => 'Senior Surgeon, Chennai',
             'rating' => 5,
-            'content' => 'BharatTravel organized our family vacation to Kashmir flawlessly. The private Innova was spotless, hotels were top-class, and the Dal Lake houseboat evening was unforgettable. Highly recommended!',
+            'content' => 'thrumble.traveller organized our family vacation to Kashmir flawlessly. The private Innova was spotless, hotels were top-class, and the Dal Lake houseboat evening was unforgettable. Highly recommended!',
             'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
             'destination_visited' => 'Kashmir & Gulmarg',
             'is_featured' => true,
@@ -964,9 +964,9 @@ class DatabaseSeeder extends Seeder
             'meta_description' => 'Fast Dubai tourist visa for Indian travelers. Learn documents, fees, processing time and online assistance.',
         ]);
 
-        Faq::firstOrCreate(['question' => 'How do I book a tour package with BharatTravel?'], [
+        Faq::firstOrCreate(['question' => 'How do I book a tour package with thrumble.traveller?'], [
             'category' => 'booking',
-            'question' => 'How do I book a tour package with BharatTravel?',
+            'question' => 'How do I book a tour package with thrumble.traveller?',
             'answer' => 'You can browse any domestic or international package on our website, select your preferred departure date, and click "Book Now" or "Enquire Now". You can pay a 25% advance to secure your booking, and our assigned travel consultant will coordinate your itinerary, vouchers, and flights.',
             'sort_order' => 1,
             'is_active' => true,
@@ -989,8 +989,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // Coupons
-        Coupon::firstOrCreate(['code' => 'BHARAT5000'], [
-            'code' => 'BHARAT5000',
+        Coupon::firstOrCreate(['code' => 'THRUMBLE5000'], [
+            'code' => 'THRUMBLE5000',
             'description' => 'Flat ₹5,000 off on international holiday bookings above ₹50,000',
             'discount_type' => 'fixed',
             'discount_value' => 5000.00,
@@ -1017,15 +1017,15 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // General Settings
-        Setting::set('site_name', 'BharatTravel ERP & Tourism', 'general', true);
+        Setting::set('site_name', 'thrumble.traveller', 'general', true);
         Setting::set('company_phone', '+91 11 4567 8900', 'contact', true);
         Setting::set('company_whatsapp', '+91 98100 12345', 'contact', true);
-        Setting::set('company_email', 'contact@bharattravel.com', 'contact', true);
+        Setting::set('company_email', 'contact@thrumbletraveller.com', 'contact', true);
         Setting::set('company_address', 'Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001', 'contact', true);
         Setting::set('company_gstin', '07AAACB1234F1Z9', 'finance', true);
         Setting::set('default_currency', 'INR', 'finance', true);
         Setting::set('currency_symbol', '₹', 'finance', true);
-        Setting::set('meta_title', 'BharatTravel | Leading Indian Tour Operator & Travel Agency ERP', 'seo', true);
+        Setting::set('meta_title', 'thrumble.traveller | Leading Indian Tour Operator & Travel Agency ERP', 'seo', true);
         Setting::set('meta_description', 'Book domestic & international holiday packages, flight assistance, visa filing, hotel vouchers and B2B agent solutions.', 'seo', true);
 
         // Rich Packages and Travel Stories

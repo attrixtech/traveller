@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'Traveller Dashboard | BharatTravel')
+@section('title', 'Traveller Dashboard | thrumble.traveller')
 
 @section('customer_content')
 <!-- Welcome Header -->
@@ -26,7 +26,7 @@
             </div>
         </div>
         <div class="text-2xl font-extrabold text-slate-900">{{ $totalBookings }}</div>
-        <p class="text-[11px] text-slate-400 mt-1">Booked with BharatTravel</p>
+        <p class="text-[11px] text-slate-400 mt-1">Booked with thrumble.traveller</p>
     </div>
 
     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">

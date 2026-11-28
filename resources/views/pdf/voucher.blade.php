@@ -26,13 +26,13 @@
     <table class="header-table">
         <tr>
             <td>
-                <div class="logo-title">BHARAT<span style="color:#0d9488;">TRAVEL</span></div>
+                <div class="logo-title">thrumble.<span style="color:#0d9488;">traveller</span></div>
                 <div class="logo-subtitle">Official Confirmed Travel Service Voucher</div>
             </td>
             <td class="company-info">
-                <strong>BharatTravel Holidays Pvt Ltd</strong><br>
+                <strong>thrumble.traveller</strong><br>
                 Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
-                24x7 Helpline: +91 11 4567 8900 | support@bharattravel.com<br>
+                24x7 Helpline: +91 11 4567 8900 | support@thrumbletraveller.com<br>
                 GSTIN: 07AAACB1234F1Z9
             </td>
         </tr>
@@ -142,7 +142,7 @@
             <li>For any on-ground changes or emergency assistance during the journey, please call our 24x7 guest coordinator at +91 98100 12345 or +91 11 4567 8900.</li>
             <li>Early check-in or late check-out is subject to hotel room availability at the property's sole discretion.</li>
         </ol>
-        <p style="text-align: center; margin-top: 20px;">Wish you a wonderful journey with <strong>BharatTravel Holidays</strong>!</p>
+        <p style="text-align: center; margin-top: 20px;">Wish you a wonderful journey with <strong>thrumble.traveller</strong>!</p>
     </div>
 
 </body>

@@ -37,7 +37,7 @@
                 </div>
             </td>
             <td class="company-info">
-                <strong style="font-size: 14px; color: #0f172a;">BharatTravel Holidays Pvt Ltd</strong><br>
+                <strong style="font-size: 14px; color: #0f172a;">thrumble.traveller</strong><br>
                 Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
                 State: Delhi (Code: 07) | Country: India<br>
                 <strong>GSTIN:</strong> 07AAACB1234F1Z9<br>
@@ -153,14 +153,14 @@
 
     <div class="bank-details">
         <strong>Bank Electronic Remittance Coordinates:</strong><br>
-        Beneficiary Name: <strong>BharatTravel Holidays Pvt Ltd</strong><br>
+        Beneficiary Name: <strong>thrumble.traveller</strong><br>
         Bank Name: HDFC Bank Ltd | Branch: Connaught Place, New Delhi<br>
         Current Account Number: 50200098765432 | IFSC Code: HDFC0000045<br>
-        UPI ID: bharattravel@hdfcbank
+        UPI ID: thrumbletraveller@hdfcbank
     </div>
 
     <div class="signature-box">
-        For <strong>BharatTravel Holidays Pvt Ltd</strong><br><br><br>
+        For <strong>thrumble.traveller</strong><br><br><br>
         <strong>Authorized Signatory & Accounts Head</strong>
     </div>
 

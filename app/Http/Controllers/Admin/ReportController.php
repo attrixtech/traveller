@@ -58,7 +58,7 @@ class ReportController extends Controller
 
         $headers = [
             'Content-Type' => 'text/csv',
-            'Content-Disposition' => 'attachment; filename="BharatTravel_Bookings_'.date('Y-m-d').'.csv"',
+            'Content-Disposition' => 'attachment; filename="thrumble_traveller_Bookings_'.date('Y-m-d').'.csv"',
         ];
 
         $callback = function () use ($bookings) {

@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'Booking ' . $booking->booking_reference . ' | BharatTravel')
+@section('title', 'Booking ' . $booking->booking_reference . ' | thrumble.traveller')
 
 @section('customer_content')
 <!-- Header Bar -->

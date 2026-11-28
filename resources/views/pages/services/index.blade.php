@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Comprehensive Travel Services - BharatTravel')
+@section('title', 'Comprehensive Travel Services - thrumble.traveller')
 
 @section('content')
 <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16">
@@ -10,7 +10,7 @@
         </span>
         <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">Comprehensive Travel & Concierge Services</h1>
         <p class="text-slate-300 max-w-2xl mx-auto text-base md:text-lg">
-            From single-day train reservations to worldwide multi-entry business visas, BharatTravel manages every dimension of your journey with complete peace of mind.
+            From single-day train reservations to worldwide multi-entry business visas, thrumble.traveller manages every dimension of your journey with complete peace of mind.
         </p>
     </div>
 </section>

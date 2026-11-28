@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tour Packages & Holiday Deals | BharatTravel')
+@section('title', 'Tour Packages & Holiday Deals | thrumble.traveller')
 
 @section('content')
 <!-- Header -->

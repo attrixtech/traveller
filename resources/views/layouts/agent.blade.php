@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'B2B Partner Portal | BharatTravel')</title>
+    <title>@yield('title', 'B2B Partner Portal | thrumble.traveller')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,9 +27,9 @@
                     <div class="w-8 h-8 rounded-lg bg-teal-500 flex items-center justify-center text-slate-950 font-bold shadow-xs">
                         <i data-lucide="briefcase" class="w-5 h-5"></i>
                     </div>
-                    <span class="text-base font-extrabold text-white tracking-tight">BHARAT<span class="text-teal-400">B2B</span></span>
+                    <span class="text-base font-extrabold text-white tracking-tight">thrumble.<span class="text-teal-400">traveller</span></span>
                 </a>
-                <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-700 hidden sm:inline whitespace-nowrap">Partner Network</span>
+                <span class="bg-slate-800 text-slate-400 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-slate-700 hidden sm:inline whitespace-nowrap">B2B Partner Network</span>
             </div>
 
             <!-- Agent Financial Bar -->
@@ -91,8 +91,13 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
-        &copy; {{ date('Y') }} BharatTravel B2B Agency Network. All rights reserved.
+    <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 space-y-1">
+        <div>&copy; {{ date('Y') }} thrumble.traveller B2B Agency Network. All rights reserved.</div>
+        <div class="text-[11px]">
+            Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Attrix Technologies</a>
+            &middot;
+            Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Infusionn Pvt. Ltd.</a>
+        </div>
     </footer>
 
     @stack('scripts')

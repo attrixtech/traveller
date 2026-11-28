@@ -191,7 +191,7 @@ class BookingManagementController extends Controller
                     'amount' => $booking->selling_amount,
                 ],
             ],
-            'notes' => 'Generated automatically by BharatTravel ERP Billing System',
+            'notes' => 'Generated automatically by thrumble.traveller ERP Billing System',
             'created_by' => Auth::id(),
         ]);
 

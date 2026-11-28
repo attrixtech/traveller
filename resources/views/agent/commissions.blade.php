@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'Commission Statements | BharatTravel')
+@section('title', 'Commission Statements | thrumble.traveller')
 
 @section('content')
 <div class="space-y-6">

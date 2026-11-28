@@ -22,13 +22,13 @@
     <table class="header-table">
         <tr>
             <td>
-                <div class="logo-title">BHARAT<span style="color:#0d9488;">TRAVEL</span></div>
+                <div class="logo-title">thrumble.<span style="color:#0d9488;">traveller</span></div>
                 <div class="logo-subtitle">Tailored Holiday Proposal & Price Quotation</div>
             </td>
             <td class="company-info">
-                <strong>BharatTravel Holidays Pvt Ltd</strong><br>
+                <strong>thrumble.traveller</strong><br>
                 Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
-                Direct: +91 11 4567 8900 | quotes@bharattravel.com
+                Direct: +91 11 4567 8900 | quotes@thrumbletraveller.com
             </td>
         </tr>
     </table>

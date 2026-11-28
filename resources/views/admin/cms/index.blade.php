@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Website Content Management (CMS) - BharatTravel CRM')
+@section('title', 'Website Content Management (CMS) - thrumble.traveller CRM')
 
 @section('content')
 <div class="space-y-6" x-data="{ activeTab: 'banners' }">

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Generate Holiday Itinerary Quotation | BharatTravel')
+@section('title', 'Generate Holiday Itinerary Quotation | thrumble.traveller')
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-6">

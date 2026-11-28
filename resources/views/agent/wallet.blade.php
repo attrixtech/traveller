@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'Agency Wallet & Credit Ledger | BharatTravel')
+@section('title', 'Agency Wallet & Credit Ledger | thrumble.traveller')
 
 @section('content')
 <div class="space-y-6">
@@ -47,7 +47,7 @@
                 <p class="text-xs text-slate-600 mt-1">Transfer funds via NEFT/RTGS to our corporate account and quote your Agent Code <span class="font-bold text-slate-800">#{{ $agent->agent_code }}</span> for instant credit.</p>
             </div>
             <div class="pt-2 text-[11px] text-teal-700 font-bold">
-                Account Desk: accounts@bharattravel.com
+                Account Desk: accounts@thrumbletraveller.com
             </div>
         </div>
     </div>

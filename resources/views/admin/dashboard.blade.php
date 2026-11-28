@@ -14,7 +14,7 @@
                 <span class="text-slate-300">•</span>
                 <span class="text-xs text-slate-500">{{ now()->format('l, F d, Y') }}</span>
             </div>
-            <h1 class="text-2xl font-bold font-serif text-slate-900">Welcome to BharatTravel Command HQ</h1>
+            <h1 class="text-2xl font-bold font-serif text-slate-900">Welcome to thrumble.traveller Command HQ</h1>
             <p class="text-xs text-slate-500 mt-0.5">Real-time revenue, guest departures, booking pipeline, and team follow-ups.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">

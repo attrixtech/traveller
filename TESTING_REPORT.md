@@ -1,4 +1,4 @@
-# BharatTravel ERP & CRM - Automated Testing & Quality Assurance Report
+# thrumble.traveller ERP & CRM - Automated Testing & Quality Assurance Report
 
 **Test Execution Date:** November 17, 2026  
 **Test Runner:** PHPUnit 11.5.47 / Laravel Test Suite  

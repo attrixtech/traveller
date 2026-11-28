@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Book ' . $package->title . ' | BharatTravel')
+@section('title', 'Book ' . $package->title . ' | thrumble.traveller')
 
 @section('content')
 <div class="bg-slate-900 text-white py-10">
@@ -105,7 +105,7 @@
 
             <!-- Promo Code Input -->
             <div class="flex flex-col sm:flex-row gap-2 max-w-md">
-                <input type="text" id="coupon-input" name="coupon_code" placeholder="Enter coupon (e.g. BHARAT5000)" class="flex-1 uppercase bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold focus:outline-hidden focus:border-teal-500">
+                <input type="text" id="coupon-input" name="coupon_code" placeholder="Enter coupon (e.g. THRUMBLE5000)" class="flex-1 uppercase bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold focus:outline-hidden focus:border-teal-500">
                 <button type="button" @click="
                     const code = document.getElementById('coupon-input').value;
                     if(!code) return;
@@ -184,7 +184,7 @@
             <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm py-4 rounded-2xl transition shadow-lg flex items-center justify-center gap-2">
                 <i data-lucide="check" class="w-4 h-4"></i> Complete Reservation
             </button>
-            <p class="text-[11px] text-slate-400 text-center mt-2">By clicking Complete Reservation, you agree to BharatTravel's terms and cancellation policy.</p>
+            <p class="text-[11px] text-slate-400 text-center mt-2">By clicking Complete Reservation, you agree to thrumble.traveller's terms and cancellation policy.</p>
         </div>
 
     </form>

@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'My Tour Bookings | BharatTravel')
+@section('title', 'My Tour Bookings | thrumble.traveller')
 
 @section('customer_content')
 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -67,7 +67,7 @@
                         <td colspan="8" class="py-12 text-center text-slate-400">
                             <i data-lucide="calendar" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
                             <p class="font-medium text-slate-600">No bookings found</p>
-                            <p class="text-[11px] mt-1">Start planning your next getaway with BharatTravel.</p>
+                            <p class="text-[11px] mt-1">Start planning your next getaway with thrumble.traveller.</p>
                         </td>
                     </tr>
                 @endforelse

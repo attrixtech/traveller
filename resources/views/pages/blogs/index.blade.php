@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Travel Guides & Destination Insights - BharatTravel Blog')
+@section('title', 'Travel Guides & Destination Insights - thrumble.traveller Blog')
 
 @section('content')
 <section class="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-16">
@@ -8,7 +8,7 @@
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase tracking-widest mb-4">
             Inspiration & Travel Intel
         </span>
-        <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">The BharatTravel Journal</h1>
+        <h1 class="text-4xl md:text-5xl font-bold font-serif mb-4">The thrumble.traveller Journal</h1>
         <p class="text-slate-300 max-w-2xl mx-auto text-base md:text-lg">
             Destination breakdowns, seasonal travel hacks, visa guidelines, packing checklists, and cultural chronicles from our on-ground explorers.
         </p>

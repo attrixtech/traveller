@@ -1,6 +1,6 @@
-# BharatTravel ERP & CRM - Complete Installation Guide
+# thrumble.traveller ERP & CRM - Complete Installation Guide
 
-This guide walks you through setting up and running the BharatTravel Holidays ERP platform locally or on a dedicated development environment.
+This guide walks you through setting up and running the thrumble.traveller ERP platform locally or on a dedicated development environment.
 
 ---
 
@@ -20,8 +20,8 @@ Ensure your system has the following installed:
 
 ### Step 1: Clone the Repository
 ```bash
-git clone <repository_url> travelcrm
-cd travelcrm
+git clone <repository_url> thrumble_traveller
+cd thrumble_traveller
 ```
 
 ### Step 2: Install PHP Dependencies
@@ -44,7 +44,7 @@ php artisan key:generate
 
 Open `.env` in your editor and configure your database parameters:
 ```ini
-APP_NAME="BharatTravel ERP"
+APP_NAME="thrumble.traveller ERP"
 APP_ENV=local
 APP_KEY=base64:...
 APP_DEBUG=true
@@ -53,7 +53,7 @@ APP_URL=http://localhost:8000
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=travelcrm
+DB_DATABASE=thrumble_traveller
 DB_USERNAME=root
 DB_PASSWORD=
 ```
@@ -61,7 +61,7 @@ DB_PASSWORD=
 ### Step 5: Create Database and Run Migrations
 Create the MySQL database if it does not already exist:
 ```bash
-mysql -u root -e "CREATE DATABASE IF NOT EXISTS travelcrm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS thrumble_traveller CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 ```
 
 Run all database migrations and populate realistic Indian travel marketplace seed data:
@@ -88,8 +88,8 @@ The application is now live at **`http://127.0.0.1:8000`**!
 
 | Portal | Email | Password | Role Description |
 |---|---|---|---|
-| **Admin CRM / ERP** | `admin@bharattravel.com` | `password` | Super Admin (Full Access) |
-| **Admin CRM / ERP** | `sales@bharattravel.com` | `password` | Staff Consultant (Sales Desk) |
+| **Admin CRM / ERP** | `admin@thrumbletraveller.com` | `password` | Super Admin (Full Access) |
+| **Admin CRM / ERP** | `sales@thrumbletraveller.com` | `password` | Staff Consultant (Sales Desk) |
 | **B2B Agent Portal** | `agent@shreetravels.com` | `password` | B2B Wholesale Agent |
 | **Customer Portal** | `rahul.sharma@gmail.com` | `password` | Retail B2C Traveller |
 

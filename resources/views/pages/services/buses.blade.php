@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Volvo Bus Tickets & Highway Charters - BharatTravel')
+@section('title', 'Luxury Volvo Bus Tickets & Highway Charters - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->

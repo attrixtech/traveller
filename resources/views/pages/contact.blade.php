@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us - BharatTravel Advisory & Offices')
+@section('title', 'Contact Us - thrumble.traveller Advisory & Offices')
 
 @section('content')
 <!-- Hero Section -->
@@ -42,8 +42,8 @@
                         <div class="flex items-start gap-3">
                             <i data-lucide="mail" class="w-4 h-4 text-slate-400 mt-1 shrink-0"></i>
                             <div>
-                                <p class="font-semibold text-slate-800">holiday@bharattravel.com</p>
-                                <p class="text-xs text-slate-500">Support: support@bharattravel.com</p>
+                                <p class="font-semibold text-slate-800">holiday@thrumbletraveller.com</p>
+                                <p class="text-xs text-slate-500">Support: support@thrumbletraveller.com</p>
                             </div>
                         </div>
                     </div>

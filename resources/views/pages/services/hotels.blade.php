@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Hotel & Resort Reservations - BharatTravel')
+@section('title', 'Luxury Hotel & Resort Reservations - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->

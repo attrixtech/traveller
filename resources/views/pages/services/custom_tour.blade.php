@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Bespoke Custom Holiday Itinerary Planner - BharatTravel')
+@section('title', 'Bespoke Custom Holiday Itinerary Planner - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->
@@ -254,7 +254,7 @@
                 <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
                     <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
                         <i data-lucide="gem" class="w-4 h-4 text-amber-500"></i>
-                        The BharatTravel Custom Experience
+                        The thrumble.traveller Custom Experience
                     </h3>
 
                     <div class="space-y-3">

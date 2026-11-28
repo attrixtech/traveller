@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin ERP & CRM | BharatTravel')</title>
+    <title>@yield('title', 'Admin ERP & CRM | thrumble.traveller')</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,8 @@
                 <i data-lucide="compass" class="w-5 h-5"></i>
             </div>
             <div>
-                <span class="text-base font-extrabold tracking-tight text-white block leading-tight">BHARAT<span class="text-teal-400">ERP</span></span>
-                <span class="text-[9px] tracking-widest text-slate-500 uppercase font-semibold">Travel Agency CRM</span>
+                <span class="text-base font-extrabold tracking-tight text-white block leading-tight">thrumble.<span class="text-teal-400">traveller</span></span>
+                <span class="text-[9px] tracking-widest text-slate-500 uppercase font-semibold">Travel Agency ERP & CRM</span>
             </div>
         </div>
 
@@ -228,6 +228,15 @@
         <main class="flex-1 overflow-y-auto p-6">
             @yield('content')
         </main>
+
+        <footer class="bg-white border-t border-slate-200 px-6 py-3 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
+            <span>&copy; {{ date('Y') }} thrumble.traveller. All rights reserved.</span>
+            <span>
+                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Attrix Technologies</a>
+                &middot;
+                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Infusionn Pvt. Ltd.</a>
+            </span>
+        </footer>
 
     </div>
 

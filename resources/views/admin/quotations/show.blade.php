@@ -88,8 +88,8 @@
 
             <div class="sm:text-right">
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prepared By</p>
-                <h3 class="font-bold text-slate-900 text-base mt-0.5">{{ $quotation->creator?->name ?? 'BharatTravel Sales Desk' }}</h3>
-                <p class="text-slate-500 mt-0.5">BharatTravel Tourism & DMC India</p>
+                <h3 class="font-bold text-slate-900 text-base mt-0.5">{{ $quotation->creator?->name ?? 'thrumble.traveller Sales Desk' }}</h3>
+                <p class="text-slate-500 mt-0.5">thrumble.traveller Tourism & DMC India</p>
                 <p class="text-slate-400">GST SAC 9985 Tour Operator</p>
             </div>
         </div>

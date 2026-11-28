@@ -1,6 +1,6 @@
-# BharatTravel ERP & CRM - Module Architecture & Functional Documentation
+# thrumble.traveller ERP & CRM - Module Architecture & Functional Documentation
 
-This document describes the internal architecture, functional controllers, models, views, and business workflows implemented in BharatTravel ERP.
+This document describes the internal architecture, functional controllers, models, views, and business workflows implemented in thrumble.traveller ERP.
 
 ---
 
@@ -10,7 +10,7 @@ The application is structured into four distinct functional pillars:
 
 ```
                   ┌─────────────────────────────────────┐
-                  │      BharatTravel Platform          │
+                  │      thrumble.traveller Platform          │
                   └──────────────────┬──────────────────┘
                                      │
     ┌────────────────┬───────────────┴───────────────┬────────────────┐

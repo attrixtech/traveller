@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'International Visa Assistance Desk | BharatTravel')
+@section('title', 'International Visa Assistance Desk | thrumble.traveller')
 
 @section('content')
 <div class="space-y-6">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $destination->seo_title ?: $destination->name . ' Tour Packages | BharatTravel')
+@section('title', $destination->seo_title ?: $destination->name . ' Tour Packages | thrumble.traveller')
 @section('meta_description', $destination->meta_description ?: $destination->description)
 
 @section('content')

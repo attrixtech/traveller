@@ -1,4 +1,4 @@
-# BharatTravel Holidays ERP & B2B/B2C Travel Marketplace
+# thrumble.traveller ERP & B2B/B2C Travel Marketplace
 
 [![Laravel](https://img.shields.io/badge/Laravel-13.x-red.svg)](https://laravel.com)
 [![PHP](https://img.shields.io/badge/PHP-8.4-blue.svg)](https://php.net)
@@ -79,8 +79,8 @@ All accounts come pre-configured with realistic Indian travel agency demo data:
 
 | Portal | Role | Email Address | Password |
 |---|---|---|---|
-| **Admin ERP** | Super Administrator | `admin@bharattravel.com` | `password` |
-| **Admin ERP** | Sales Consultant | `sales@bharattravel.com` | `password` |
+| **Admin ERP** | Super Administrator | `admin@thrumbletraveller.com` | `password` |
+| **Admin ERP** | Sales Consultant | `sales@thrumbletraveller.com` | `password` |
 | **B2B Portal** | Partner Travel Agent | `agent@shreetravels.com` | `password` |
 | **Customer Portal** | Registered Traveler | `rahul.sharma@gmail.com` | `password` |
 
@@ -100,8 +100,8 @@ All accounts come pre-configured with realistic Indian travel agency demo data:
 
 ```bash
 # 1. Clone repository
-git clone <repo-url> travelcrm
-cd travelcrm
+git clone <repo-url> thrumble_traveller
+cd thrumble_traveller
 
 # 2. Install PHP and JS dependencies
 composer install
@@ -111,9 +111,9 @@ npm install
 cp .env.example .env
 php artisan key:generate
 
-# 4. Configure database in .env (DB_DATABASE=travelcrm, DB_USERNAME=root, DB_PASSWORD=)
+# 4. Configure database in .env (DB_DATABASE=thrumble_traveller, DB_USERNAME=root, DB_PASSWORD=)
 # Ensure MySQL service is running and database exists:
-mysql -u root -e "CREATE DATABASE IF NOT EXISTS travelcrm CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -e "CREATE DATABASE IF NOT EXISTS thrumble_traveller CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # 5. Run migrations & database seeders
 php artisan migrate:fresh --seed
@@ -141,6 +141,13 @@ php artisan test --compact
 Tests:    33 passed (95 assertions)
 Duration: 1.17s
 ```
+
+---
+
+## 🤝 Credits
+
+- **Developer Credits:** [Attrix Technologies](https://www.attrixtech.com)
+- **Marketing Credits:** [Infusionn Pvt. Ltd.](https://www.infusionn.in)
 
 ---
 

@@ -1,6 +1,6 @@
-# BharatTravel ERP & CRM - Production Deployment Guide
+# thrumble.traveller ERP & CRM - Production Deployment Guide
 
-This guide details best practices for deploying BharatTravel ERP to a production Ubuntu/Debian server using Nginx, PHP 8.4-FPM, MySQL 8, Supervisor, and SSL certificates.
+This guide details best practices for deploying thrumble.traveller ERP to a production Ubuntu/Debian server using Nginx, PHP 8.4-FPM, MySQL 8, Supervisor, and SSL certificates.
 
 ---
 
@@ -16,7 +16,7 @@ Internet / HTTPS (Port 443)
   [PHP 8.4-FPM Socket / Unix Domain Socket]
        │
        ▼
-  [Laravel Application: /var/www/travelcrm]
+  [Laravel Application: /var/www/thrumble_traveller]
        │
        ├──► MySQL 8.0 (Port 3306)
        ├──► Redis (Cache & Session)
@@ -47,9 +47,9 @@ sudo apt install -y php8.4-fpm php8.4-mysql php8.4-mbstring php8.4-xml \
 
 ```bash
 # Clone repository to web root
-sudo mkdir -p /var/www/travelcrm
-sudo chown -R $USER:www-data /var/www/travelcrm
-cd /var/www/travelcrm
+sudo mkdir -p /var/www/thrumble_traveller
+sudo chown -R $USER:www-data /var/www/thrumble_traveller
+cd /var/www/thrumble_traveller
 
 git clone <repo-url> .
 
@@ -67,12 +67,12 @@ Configure `.env` for production:
 ```ini
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://bharattravel.com
+APP_URL=https://thrumbletraveller.com
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
-DB_DATABASE=travelcrm_prod
-DB_USERNAME=travelcrm_user
+DB_DATABASE=thrumble_traveller_prod
+DB_USERNAME=thrumble_traveller_user
 DB_PASSWORD=SecurePasswordHere!
 
 SESSION_DRIVER=redis
@@ -93,22 +93,22 @@ php artisan view:cache
 
 Set file permissions:
 ```bash
-sudo chown -R www-data:www-data /var/www/travelcrm/storage /var/www/travelcrm/bootstrap/cache
-sudo chmod -R 775 /var/www/travelcrm/storage /var/www/travelcrm/bootstrap/cache
+sudo chown -R www-data:www-data /var/www/thrumble_traveller/storage /var/www/thrumble_traveller/bootstrap/cache
+sudo chmod -R 775 /var/www/thrumble_traveller/storage /var/www/thrumble_traveller/bootstrap/cache
 ```
 
 ---
 
 ## 🌐 Step 3: Nginx Virtual Host Configuration
 
-Create `/etc/nginx/sites-available/bharattravel.conf`:
+Create `/etc/nginx/sites-available/thrumble-traveller.conf`:
 
 ```nginx
 server {
     listen 80;
     listen [::]:80;
-    server_name bharattravel.com www.bharattravel.com;
-    root /var/www/travelcrm/public;
+    server_name thrumbletraveller.com www.thrumbletraveller.com;
+    root /var/www/thrumble_traveller/public;
 
     add_header X-Frame-Options "SAMEORIGIN";
     add_header X-Content-Type-Options "nosniff";
@@ -143,12 +143,12 @@ server {
 
 Enable site and provision SSL via Let's Encrypt:
 ```bash
-sudo ln -s /etc/nginx/sites-available/bharattravel.conf /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/thrumble-traveller.conf /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 
 # Install free SSL certificate
-sudo certbot --nginx -d bharattravel.com -d www.bharattravel.com
+sudo certbot --nginx -d thrumbletraveller.com -d www.thrumbletraveller.com
 ```
 
 ---
@@ -162,15 +162,15 @@ crontab -e -u www-data
 ```
 Add line:
 ```cron
-* * * * * cd /var/www/travelcrm && php artisan schedule:run >> /dev/null 2>&1
+* * * * * cd /var/www/thrumble_traveller && php artisan schedule:run >> /dev/null 2>&1
 ```
 
 ### 2. Supervisor Queue Worker
-Create `/etc/supervisor/conf.d/travelcrm-worker.conf`:
+Create `/etc/supervisor/conf.d/thrumble-traveller-worker.conf`:
 ```ini
-[program:travelcrm-worker]
+[program:thrumble-traveller-worker]
 process_name=%(program_name)s_%(process_num)02d
-command=php /var/www/travelcrm/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+command=php /var/www/thrumble_traveller/artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
 autostart=true
 autorestart=true
 stopasgroup=true
@@ -178,7 +178,7 @@ killasgroup=true
 user=www-data
 numprocs=2
 redirect_stderr=true
-stdout_logfile=/var/www/travelcrm/storage/logs/worker.log
+stdout_logfile=/var/www/thrumble_traveller/storage/logs/worker.log
 stopwaitsecs=3600
 ```
 
@@ -186,6 +186,6 @@ Start supervisor worker:
 ```bash
 sudo supervisorctl reread
 sudo supervisorctl update
-sudo supervisorctl start travelcrm-worker:*
+sudo supervisorctl start thrumble-traveller-worker:*
 ```
 

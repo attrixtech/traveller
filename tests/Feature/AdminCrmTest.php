@@ -268,7 +268,7 @@ class AdminCrmTest extends TestCase
         $lead = Lead::create([
             'lead_number' => 'LEAD-2026-8888',
             'name' => 'Paban Bhuyan',
-            'email' => 'paban@indiawebdesigns.in',
+            'email' => 'paban@example.com',
             'phone' => '+917002484119',
             'destination' => 'Dubai Luxury Shopping Festival',
             'category' => 'package',
@@ -300,7 +300,7 @@ class AdminCrmTest extends TestCase
             'subtotal' => 95000,
         ]);
         $this->assertDatabaseHas('customers', [
-            'email' => 'paban@indiawebdesigns.in',
+            'email' => 'paban@example.com',
         ]);
     }
 

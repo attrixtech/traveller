@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'My Saved Wishlist | BharatTravel')
+@section('title', 'My Saved Wishlist | thrumble.traveller')
 
 @section('customer_content')
 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

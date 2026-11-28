@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Global System & Agency Settings - BharatTravel CRM')
+@section('title', 'Global System & Agency Settings - thrumble.traveller CRM')
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-6">
@@ -29,11 +29,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Company / Legal Entity Name</label>
-                    <input type="text" name="company_name" value="{{ $settings['company_name'] ?? 'BharatTravel Holidays Pvt Ltd' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="company_name" value="{{ $settings['company_name'] ?? 'thrumble.traveller' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Agency Support Email</label>
-                    <input type="email" name="company_email" value="{{ $settings['company_email'] ?? 'support@bharattravel.com' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="email" name="company_email" value="{{ $settings['company_email'] ?? 'support@thrumbletraveller.com' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Primary Hotline / Toll Free</label>
@@ -99,7 +99,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Account Holder Name</label>
-                    <input type="text" name="bank_account_holder" value="{{ $settings['bank_account_holder'] ?? 'BharatTravel Holidays Private Limited' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="bank_account_holder" value="{{ $settings['bank_account_holder'] ?? 'thrumble.traveller' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Current Account Number</label>

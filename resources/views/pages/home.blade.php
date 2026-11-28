@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'BharatTravel | Discover Incredible India & World Holiday Packages')
+@section('title', 'thrumble.traveller | Discover Incredible India & World Holiday Packages')
 
 @section('content')
 

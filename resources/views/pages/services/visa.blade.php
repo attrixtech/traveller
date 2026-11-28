@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Global Visa Assistance for Indian Travellers - BharatTravel')
+@section('title', 'Global Visa Assistance for Indian Travellers - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Holiday Destinations | BharatTravel')
+@section('title', 'Holiday Destinations | thrumble.traveller')
 
 @section('content')
 <div class="bg-slate-900 text-white py-14">

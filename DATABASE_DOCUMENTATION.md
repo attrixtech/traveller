@@ -1,4 +1,4 @@
-# BharatTravel ERP & CRM - Database Documentation
+# thrumble.traveller ERP & CRM - Database Documentation
 
 **Database Engine:** MySQL 8.0+  
 **Character Set:** `utf8mb4`  
@@ -9,7 +9,7 @@
 
 ## 🏗️ Entity Relationship Overview
 
-The BharatTravel ERP database is organized into 9 logical domains:
+The thrumble.traveller ERP database is organized into 9 logical domains:
 1. **Core & RBAC:** `users`, `roles`, `permissions`, `role_user`, `permission_role`, `branches`, `departments`, `employees`.
 2. **CRM & Prospects:** `customers`, `leads`, `lead_sources`, `lead_activities`.
 3. **Catalog & Inventory:** `countries`, `destinations`, `package_categories`, `packages`, `package_itineraries`, `package_departures`, `package_prices`.

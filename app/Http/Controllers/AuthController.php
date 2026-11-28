@@ -90,7 +90,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('customer.dashboard')->with('success', 'Welcome to BharatTravel! Your account has been created.');
+        return redirect()->route('customer.dashboard')->with('success', 'Welcome to thrumble.traveller! Your account has been created.');
     }
 
     public function logout(Request $request): RedirectResponse

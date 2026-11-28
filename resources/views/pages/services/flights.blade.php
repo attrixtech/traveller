@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Flight Ticketing & Corporate Airfares - BharatTravel')
+@section('title', 'Flight Ticketing & Corporate Airfares - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->

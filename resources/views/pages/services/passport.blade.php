@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Passport Seva Kendra (PSK) Assistance - BharatTravel')
+@section('title', 'Passport Seva Kendra (PSK) Assistance - thrumble.traveller')
 
 @section('content')
 <!-- Hero Section -->

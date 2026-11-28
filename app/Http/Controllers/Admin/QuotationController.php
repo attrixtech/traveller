@@ -48,7 +48,7 @@ class QuotationController extends Controller
 
         if ($selectedLead && ! $selectedLead->customer_id && (! empty($selectedLead->email) || ! empty($selectedLead->phone))) {
             $customer = Customer::firstOrCreate(
-                ['email' => $selectedLead->email ?: ($selectedLead->phone.'@guest.bharattravel.com')],
+                ['email' => $selectedLead->email ?: ($selectedLead->phone.'@guest.thrumbletraveller.com')],
                 [
                     'customer_code' => 'CUST-'.date('Y').'-'.rand(1000, 9999),
                     'name' => $selectedLead->name,
@@ -73,7 +73,7 @@ class QuotationController extends Controller
             $lead = Lead::find($request->lead_id);
             if ($lead) {
                 $customer = Customer::firstOrCreate(
-                    ['email' => $lead->email ?: ($lead->phone.'@guest.bharattravel.com')],
+                    ['email' => $lead->email ?: ($lead->phone.'@guest.thrumbletraveller.com')],
                     [
                         'customer_code' => 'CUST-'.date('Y').'-'.rand(1000, 9999),
                         'name' => $lead->name,
