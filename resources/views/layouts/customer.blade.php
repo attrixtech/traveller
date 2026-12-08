@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Customer Portal | thrumble.traveller')</title>
+    <title>@yield('title', 'Customer Portal | ' . config('branding.name'))</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
                 <div class="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center text-white font-bold shadow-xs">
                     <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
-                <span class="text-base font-extrabold text-slate-900 tracking-tight">thrumble.<span class="text-teal-600">traveller</span></span>
+                <span class="text-base font-extrabold text-slate-900 tracking-tight">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span class="text-teal-600">{{ config('branding.suffix') }}</span>@else{{ config('branding.name') }}@endif</span>
             </a>
 
             <div class="flex items-center gap-3 sm:gap-4 text-xs font-semibold whitespace-nowrap shrink-0">
@@ -100,7 +100,7 @@
                     </div>
                     <p class="text-slate-300 text-[11px] leading-relaxed">Need urgent flight date changes or voucher assistance? Reach our 24x7 guest support directly.</p>
                     <div class="pt-2 border-t border-slate-800 font-bold text-white flex items-center gap-2">
-                        <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400"></i> +91 11 4567 8900
+                        <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400"></i> {{ \App\Support\CountryProfile::phone() }}
                     </div>
                 </div>
             </div>
@@ -130,12 +130,28 @@
 
     <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 space-y-1">
-        <div>&copy; {{ date('Y') }} thrumble.traveller. All rights reserved.</div>
-        <div class="text-[11px]">
-            Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Attrix Technologies</a>
-            &middot;
-            Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Infusionn Pvt. Ltd.</a>
-        </div>
+        <div>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name') . '. All rights reserved.') }}</div>
+        @if(config('branding.footer.show_credits') && (config('branding.footer.credit_text') || config('branding.footer.secondary_credit_text')))
+            <div class="text-[11px]">
+                @if(config('branding.footer.credit_text'))
+                    @if(config('branding.footer.credit_url'))
+                        <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">{{ config('branding.footer.credit_text') }}</a>
+                    @else
+                        <span>{{ config('branding.footer.credit_text') }}</span>
+                    @endif
+                @endif
+                @if(config('branding.footer.credit_text') && config('branding.footer.secondary_credit_text'))
+                    &middot;
+                @endif
+                @if(config('branding.footer.secondary_credit_text'))
+                    @if(config('branding.footer.secondary_credit_url'))
+                        <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">{{ config('branding.footer.secondary_credit_text') }}</a>
+                    @else
+                        <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                    @endif
+                @endif
+            </div>
+        @endif
     </footer>
 
     @stack('scripts')

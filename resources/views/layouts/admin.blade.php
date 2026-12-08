@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Admin ERP & CRM | thrumble.traveller')</title>
+    <title>@yield('title', 'Admin ERP & CRM | ' . config('branding.name'))</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,8 +31,8 @@
                 <i data-lucide="compass" class="w-5 h-5"></i>
             </div>
             <div>
-                <span class="text-base font-extrabold tracking-tight text-white block leading-tight">thrumble.<span class="text-teal-400">traveller</span></span>
-                <span class="text-[9px] tracking-widest text-slate-500 uppercase font-semibold">Travel Agency ERP & CRM</span>
+                <span class="text-base font-extrabold tracking-tight text-white block leading-tight">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span class="text-teal-400">{{ config('branding.suffix') }}</span>@else{{ config('branding.name') }}@endif</span>
+                <span class="text-[9px] tracking-widest text-slate-500 uppercase font-semibold">{{ config('branding.tagline') }}</span>
             </div>
         </div>
 
@@ -96,7 +96,7 @@
 
             <!-- Group: Accounts & Finance -->
             <div>
-                <div class="text-[10px] uppercase font-bold tracking-wider text-slate-500 px-3 mb-2">Finance & GST</div>
+                <div class="text-[10px] uppercase font-bold tracking-wider text-slate-500 px-3 mb-2">Finance & {{ \App\Support\CountryProfile::taxLabel() }}</div>
                 <div class="space-y-1">
                     <a href="{{ route('admin.accounts.payments') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('admin.accounts.payments') ? 'bg-teal-600 text-white font-semibold' : 'hover:bg-slate-900 hover:text-white' }}">
                         <i data-lucide="credit-card" class="w-4 h-4"></i> Payments & Receipts
@@ -108,7 +108,7 @@
                         <i data-lucide="arrow-down-circle" class="w-4 h-4"></i> Expenses Ledger
                     </a>
                     <a href="{{ route('admin.accounts.gst') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition {{ request()->routeIs('admin.accounts.gst') ? 'bg-teal-600 text-white font-semibold' : 'hover:bg-slate-900 hover:text-white' }}">
-                        <i data-lucide="calculator" class="w-4 h-4"></i> Indian GST / TCS Report
+                        <i data-lucide="calculator" class="w-4 h-4"></i> {{ \App\Support\CountryProfile::taxLabel() }} / Tax Report
                     </a>
                 </div>
             </div>
@@ -181,7 +181,7 @@
                     <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
                     <span>Environment: <strong class="text-slate-800">Production (MySQL 8)</strong></span>
                     <span class="text-slate-300">|</span>
-                    <span>Branch: <strong class="text-slate-800">New Delhi HQ</strong></span>
+                    <span>Branch: <strong class="text-slate-800">{{ \App\Support\CountryProfile::city() }} HQ</strong></span>
                 </div>
             </div>
 
@@ -230,12 +230,28 @@
         </main>
 
         <footer class="bg-white border-t border-slate-200 px-6 py-3 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2">
-            <span>&copy; {{ date('Y') }} thrumble.traveller. All rights reserved.</span>
-            <span>
-                Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Attrix Technologies</a>
-                &middot;
-                Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">Infusionn Pvt. Ltd.</a>
-            </span>
+            <span>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name') . '. All rights reserved.') }}</span>
+            @if(config('branding.footer.show_credits') && (config('branding.footer.credit_text') || config('branding.footer.secondary_credit_text')))
+                <span>
+                    @if(config('branding.footer.credit_text'))
+                        @if(config('branding.footer.credit_url'))
+                            <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">{{ config('branding.footer.credit_text') }}</a>
+                        @else
+                            <span>{{ config('branding.footer.credit_text') }}</span>
+                        @endif
+                    @endif
+                    @if(config('branding.footer.credit_text') && config('branding.footer.secondary_credit_text'))
+                        &middot;
+                    @endif
+                    @if(config('branding.footer.secondary_credit_text'))
+                        @if(config('branding.footer.secondary_credit_url'))
+                            <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-600 hover:underline font-semibold">{{ config('branding.footer.secondary_credit_text') }}</a>
+                        @else
+                            <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                        @endif
+                    @endif
+                </span>
+            @endif
         </footer>
 
     </div>

@@ -74,7 +74,7 @@ class CmsController extends Controller
 
         Blog::create(array_merge($validated, [
             'slug' => $slug,
-            'author' => $validated['author'] ?? 'thrumble.traveller Editorial Desk',
+            'author' => $validated['author'] ?? (config('branding.name').' Editorial Desk'),
             'published_at' => now()->toDateString(),
             'is_published' => true,
         ]));

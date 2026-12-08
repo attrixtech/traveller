@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'thrumble.traveller | Premium Holiday Packages & Travel ERP')</title>
-    <meta name="description" content="@yield('meta_description', 'Discover handpicked domestic and international tour packages, flight bookings, hotel reservations, and visa assistance with thrumble.traveller.')">
+    <title>@yield('title', config('branding.name') . ' | ' . config('branding.tagline'))</title>
+    <meta name="description" content="@yield('meta_description', 'Discover handpicked domestic and international tour packages, flight bookings, hotel reservations, and visa assistance with ' . config('branding.name') . '.')">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Google Fonts -->
@@ -28,16 +28,16 @@
             <div class="flex items-center gap-4">
                 <span class="inline-flex items-center gap-1.5 text-amber-400 font-medium whitespace-nowrap">
                     <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span>Summer Special: Use code <strong class="bg-amber-400/20 px-1.5 py-0.5 rounded text-amber-300 font-bold">THRUMBLE5000</strong> for flat ₹5,000 off!</span>
+                    <span>Summer Special: Use code <strong class="bg-amber-400/20 px-1.5 py-0.5 rounded text-amber-300 font-bold">WELCOME5000</strong> for flat {{ \App\Support\CountryProfile::formatMoney(\App\Support\CountryProfile::scaledAmount(5000), 0) }} off!</span>
                 </span>
             </div>
             <div class="flex items-center gap-4 sm:gap-5 text-slate-400 whitespace-nowrap">
-                <a href="tel:+911145678900" class="hover:text-white flex items-center gap-1.5 transition">
-                    <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400 shrink-0"></i> +91 11 4567 8900
+                <a href="tel:{{ preg_replace('/[^\d+]/', '', \App\Support\CountryProfile::phone()) }}" class="hover:text-white flex items-center gap-1.5 transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400 shrink-0"></i> {{ \App\Support\CountryProfile::phone() }}
                 </a>
                 <span class="text-slate-700">|</span>
-                <a href="mailto:contact@thrumbletraveller.com" class="hover:text-white flex items-center gap-1.5 transition hidden md:flex">
-                    <i data-lucide="mail" class="w-3.5 h-3.5 text-teal-400 shrink-0"></i> contact@thrumbletraveller.com
+                <a href="mailto:{{ \App\Support\CountryProfile::brandEmail() }}" class="hover:text-white flex items-center gap-1.5 transition hidden md:flex">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-teal-400 shrink-0"></i> {{ \App\Support\CountryProfile::brandEmail() }}
                 </a>
                 <span class="text-slate-700 hidden md:inline">|</span>
                 @if(Auth::check() && Auth::user()->isAgent())
@@ -62,8 +62,8 @@
                         <i data-lucide="compass" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-tight">thrumble.<span class="text-teal-600">traveller</span></span>
-                        <span class="text-[9px] tracking-widest text-slate-500 uppercase font-bold block">Tours & Holidays ERP</span>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-tight">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span class="text-teal-600">{{ config('branding.suffix') }}</span>@else{{ config('branding.name') }}@endif</span>
+                        <span class="text-[9px] tracking-widest text-slate-500 uppercase font-bold block">{{ config('branding.tagline') }}</span>
                     </div>
                 </a>
 
@@ -270,7 +270,7 @@
     </main>
 
     <!-- Floating WhatsApp Help Button -->
-    <a href="https://wa.me/919810012345?text=Hi%20thrumble.traveller,%20I%20am%20interested%20in%20planning%20a%20holiday%20trip." target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition transform hover:scale-110">
+    <a href="https://wa.me/{{ preg_replace('/\D+/', '', \App\Support\CountryProfile::phone()) }}?text={{ urlencode('Hi ' . config('branding.name') . ', I am interested in planning a holiday trip.') }}" target="_blank" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2 transition transform hover:scale-110">
         <i data-lucide="message-circle" class="w-6 h-6"></i>
         <span class="hidden md:inline font-bold text-xs pr-1">Chat on WhatsApp</span>
     </a>
@@ -286,15 +286,17 @@
                         <div class="w-9 h-9 rounded-xl bg-teal-500 flex items-center justify-center text-slate-950 font-bold shadow-md">
                             <i data-lucide="compass" class="w-5 h-5"></i>
                         </div>
-                        <span class="text-xl font-extrabold text-white tracking-tight">thrumble.<span class="text-teal-400">traveller</span></span>
+                        <span class="text-xl font-extrabold text-white tracking-tight">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span class="text-teal-400">{{ config('branding.suffix') }}</span>@else{{ config('branding.name') }}@endif</span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
-                        Leading Indian travel management firm and authorized holiday architect. Specializing in domestic & international tours, Kashmir houseboats, Dubai desert safaris, Bali villas, flight ticketing, and comprehensive visa assistance.
+                        Full-service travel management firm and authorized holiday architect. Specializing in domestic & international tours, curated getaways, flight ticketing, and comprehensive visa assistance.
                     </p>
                     <div class="text-xs space-y-1 text-slate-400">
-                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-400"></i> Plot 45, Connaught Place, New Delhi - 110001</div>
-                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400"></i> +91 11 4567 8900 / +91 98100 12345</div>
-                        <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-400"></i> GSTIN: 07AAACB1234F1Z9 (Govt. Approved)</div>
+                        <div class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-teal-400"></i> {{ \App\Support\CountryProfile::fullAddress() }}</div>
+                        <div class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-teal-400"></i> {{ \App\Support\CountryProfile::phone() }}</div>
+                        @if(\App\Support\CountryProfile::taxId())
+                        <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-3.5 h-3.5 text-teal-400"></i> {{ \App\Support\CountryProfile::taxIdLabel() }}: {{ \App\Support\CountryProfile::taxId() }}</div>
+                        @endif
                     </div>
                 </div>
 
@@ -339,13 +341,29 @@
             <!-- Bottom Copyright & Credits -->
             <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
                 <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-                    <p>&copy; {{ date('Y') }} thrumble.traveller. All rights reserved.</p>
-                    <span class="hidden sm:inline text-slate-700">|</span>
-                    <p>
-                        Developed by <a href="https://www.attrixtech.com" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-semibold transition">Attrix Technologies</a>
-                        <span class="mx-1.5 text-slate-700">&middot;</span>
-                        Marketing by <a href="https://www.infusionn.in" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-semibold transition">Infusionn Pvt. Ltd.</a>
-                    </p>
+                    <p>{{ config('branding.footer.copyright') ?: ('© ' . date('Y') . ' ' . config('branding.name') . '. All rights reserved.') }}</p>
+                    @if(config('branding.footer.show_credits') && (config('branding.footer.credit_text') || config('branding.footer.secondary_credit_text')))
+                        <span class="hidden sm:inline text-slate-700">|</span>
+                        <p>
+                            @if(config('branding.footer.credit_text'))
+                                @if(config('branding.footer.credit_url'))
+                                    <a href="{{ config('branding.footer.credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-semibold transition">{{ config('branding.footer.credit_text') }}</a>
+                                @else
+                                    <span>{{ config('branding.footer.credit_text') }}</span>
+                                @endif
+                            @endif
+                            @if(config('branding.footer.credit_text') && config('branding.footer.secondary_credit_text'))
+                                <span class="mx-1.5 text-slate-700">&middot;</span>
+                            @endif
+                            @if(config('branding.footer.secondary_credit_text'))
+                                @if(config('branding.footer.secondary_credit_url'))
+                                    <a href="{{ config('branding.footer.secondary_credit_url') }}" target="_blank" rel="noopener noreferrer" class="text-teal-400 hover:text-teal-300 font-semibold transition">{{ config('branding.footer.secondary_credit_text') }}</a>
+                                @else
+                                    <span>{{ config('branding.footer.secondary_credit_text') }}</span>
+                                @endif
+                            @endif
+                        </p>
+                    @endif
                 </div>
                 <div class="flex items-center gap-6">
                     <a href="{{ route('about') }}" class="hover:text-slate-400">About Us</a>

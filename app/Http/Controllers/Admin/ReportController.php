@@ -56,14 +56,17 @@ class ReportController extends Controller
     {
         $bookings = Booking::with(['customer', 'package'])->orderBy('created_at', 'desc')->get();
 
+        $brandSlug = \Illuminate\Support\Str::slug(config('branding.name', 'travel_agency'), '_');
+        $currency = \App\Support\CountryProfile::currencyCode();
+
         $headers = [
             'Content-Type' => 'text/csv',
-            'Content-Disposition' => 'attachment; filename="thrumble_traveller_Bookings_'.date('Y-m-d').'.csv"',
+            'Content-Disposition' => 'attachment; filename="'.$brandSlug.'_Bookings_'.date('Y-m-d').'.csv"',
         ];
 
-        $callback = function () use ($bookings) {
+        $callback = function () use ($bookings, $currency) {
             $file = fopen('php://output', 'w');
-            fputcsv($file, ['Booking Number', 'Customer Name', 'Phone', 'Service Type', 'Package', 'Travel Date', 'Total Amount (INR)', 'Paid (INR)', 'Balance (INR)', 'Status']);
+            fputcsv($file, ['Booking Number', 'Customer Name', 'Phone', 'Service Type', 'Package', 'Travel Date', "Total Amount ({$currency})", "Paid ({$currency})", "Balance ({$currency})", 'Status']);
 
             foreach ($bookings as $b) {
                 fputcsv($file, [

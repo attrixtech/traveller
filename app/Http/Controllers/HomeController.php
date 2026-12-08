@@ -100,7 +100,7 @@ class HomeController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'You have successfully subscribed to thrumble.traveller secret deals & discounts!',
+            'message' => 'You have successfully subscribed to '.config('branding.name').' secret deals & discounts!',
         ]);
     }
 }

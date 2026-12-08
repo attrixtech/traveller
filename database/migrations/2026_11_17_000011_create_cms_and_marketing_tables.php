@@ -42,7 +42,7 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->text('summary')->nullable();
             $table->longText('content');
-            $table->string('author', 100)->default('thrumble.traveller Team');
+            $table->string('author', 100)->default('Editorial Team');
             $table->date('published_at')->nullable();
             $table->boolean('is_published')->default(true);
             $table->string('seo_title')->nullable();

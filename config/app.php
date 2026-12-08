@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'thrumble.traveller'),
+    'name' => env('APP_NAME', 'Travel Agency Suite'),
 
     /*
     |--------------------------------------------------------------------------
