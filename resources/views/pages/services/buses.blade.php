@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Volvo Bus Tickets & Highway Charters - thrumble.traveller')
+@section('title', 'Luxury Volvo Bus Tickets & Highway Charters - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->
@@ -214,7 +214,7 @@
                                 <div class="text-xs text-slate-500">Volvo 9600 Sleeper • 12h Overnight • AC</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-teal-900">₹1,199</div>
+                                <div class="text-sm font-bold text-teal-900">{{ \App\Support\CountryProfile::currencySymbol() }}1,199</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Blanket Inc.</span>
                             </div>
                         </div>
@@ -225,7 +225,7 @@
                                 <div class="text-xs text-slate-500">Scania Multi-Axle • 11h Overnight</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-teal-900">₹1,250</div>
+                                <div class="text-sm font-bold text-teal-900">{{ \App\Support\CountryProfile::currencySymbol() }}1,250</div>
                                 <span class="text-[10px] text-teal-600 font-semibold">Charging Port</span>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                                 <div class="text-xs text-slate-500">Mercedes-Benz AC • 6h Express Highway</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-teal-900">₹650</div>
+                                <div class="text-sm font-bold text-teal-900">{{ \App\Support\CountryProfile::currencySymbol() }}650</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Daily Run</span>
                             </div>
                         </div>
@@ -247,7 +247,7 @@
                                 <div class="text-xs text-slate-500">Expressway Volvo • 4h 30m • Wi-Fi</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-teal-900">₹499</div>
+                                <div class="text-sm font-bold text-teal-900">{{ \App\Support\CountryProfile::currencySymbol() }}499</div>
                                 <span class="text-[10px] text-teal-600 font-semibold">Every 30 Mins</span>
                             </div>
                         </div>

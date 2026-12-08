@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Business Intelligence & Reports - thrumble.traveller CRM')
+@section('title', 'Business Intelligence & Reports - ' . config('branding.name') . ' CRM')
 
 @section('content')
 <div class="space-y-6">
@@ -41,7 +41,7 @@
                 <span>Total Gross Bookings</span>
                 <span class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i class="fas fa-receipt"></i></span>
             </div>
-            <div class="text-2xl font-bold text-gray-900">₹{{ number_format($totalBilled) }}</div>
+            <div class="text-2xl font-bold text-gray-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalBilled) }}</div>
             <div class="text-xs text-gray-500 mt-1">Period total revenue billed</div>
         </div>
 
@@ -50,8 +50,8 @@
                 <span>Collections / Realized</span>
                 <span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fas fa-hand-holding-usd"></i></span>
             </div>
-            <div class="text-2xl font-bold text-emerald-600">₹{{ number_format($totalPaid) }}</div>
-            <div class="text-xs text-gray-500 mt-1">₹{{ number_format($totalBalance) }} outstanding balance</div>
+            <div class="text-2xl font-bold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaid) }}</div>
+            <div class="text-xs text-gray-500 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalBalance) }} outstanding balance</div>
         </div>
 
         <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm">
@@ -59,7 +59,7 @@
                 <span>Direct Supplier Costs</span>
                 <span class="p-2 bg-purple-50 text-purple-600 rounded-lg"><i class="fas fa-file-invoice-dollar"></i></span>
             </div>
-            <div class="text-2xl font-bold text-purple-600">₹{{ number_format($totalCost) }}</div>
+            <div class="text-2xl font-bold text-purple-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCost) }}</div>
             <div class="text-xs text-gray-500 mt-1">Hotels, DMC & transport costs</div>
         </div>
 
@@ -68,7 +68,7 @@
                 <span>Estimated Gross Margin</span>
                 <span class="p-2 bg-amber-50 text-amber-600 rounded-lg"><i class="fas fa-chart-line"></i></span>
             </div>
-            <div class="text-2xl font-bold text-amber-600">₹{{ number_format($estimatedProfit) }}</div>
+            <div class="text-2xl font-bold text-amber-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($estimatedProfit) }}</div>
             <div class="text-xs text-gray-500 mt-1">
                 Margin: {{ $totalBilled > 0 ? round(($estimatedProfit / $totalBilled) * 100, 1) : 0 }}%
             </div>
@@ -144,7 +144,7 @@
                                     <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-800 text-xs font-bold">{{ $sale->count }}</span>
                                 </td>
                                 <td class="px-4 py-3 text-right font-bold text-gray-900">
-                                    ₹{{ number_format($sale->total_revenue) }}
+                                    {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sale->total_revenue) }}
                                 </td>
                             </tr>
                         @empty

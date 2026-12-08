@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Ground Operations & Trip Manifests | thrumble.traveller')
+@section('title', 'Ground Operations & Trip Manifests | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Tax Invoices Master | thrumble.traveller')
+@section('title', 'Tax Invoices Master | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -20,19 +20,19 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Invoiced (Gross)</span>
-            <div class="text-2xl font-extrabold text-slate-900 mt-1">₹{{ number_format($totalBilled, 2) }}</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalBilled, 2) }}</div>
             <p class="text-[11px] text-slate-400 mt-1">All active issued invoices</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Paid Collections</span>
-            <div class="text-2xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($totalPaid, 2) }}</div>
+            <div class="text-2xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaid, 2) }}</div>
             <p class="text-[11px] text-slate-400 mt-1">Total revenue collected</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Outstanding Receivables</span>
-            <div class="text-2xl font-extrabold text-rose-600 mt-1">₹{{ number_format($totalBalance, 2) }}</div>
+            <div class="text-2xl font-extrabold text-rose-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalBalance, 2) }}</div>
             <p class="text-[11px] text-rose-500 font-medium mt-1">Pending payments</p>
         </div>
     </div>
@@ -75,7 +75,7 @@
                         <th class="py-3.5 px-6">Invoice Number</th>
                         <th class="py-3.5 px-6">Date</th>
                         <th class="py-3.5 px-6">Billed To (Guest)</th>
-                        <th class="py-3.5 px-6">Taxable (INR)</th>
+                        <th class="py-3.5 px-6">Taxable ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                         <th class="py-3.5 px-6">GST SAC 9985</th>
                         <th class="py-3.5 px-6">Total Amount</th>
                         <th class="py-3.5 px-6">Balance Due</th>
@@ -95,11 +95,11 @@
                             <td class="py-4 px-6 font-semibold text-slate-900">
                                 {{ $inv->customer?->name }}
                             </td>
-                            <td class="py-4 px-6">₹{{ number_format($inv->subtotal, 2) }}</td>
-                            <td class="py-4 px-6">₹{{ number_format($inv->tax_amount, 2) }}</td>
-                            <td class="py-4 px-6 font-bold text-slate-900">₹{{ number_format($inv->total_amount, 2) }}</td>
+                            <td class="py-4 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->subtotal, 2) }}</td>
+                            <td class="py-4 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->tax_amount, 2) }}</td>
+                            <td class="py-4 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->total_amount, 2) }}</td>
                             <td class="py-4 px-6 font-semibold {{ $inv->balance_amount > 0 ? 'text-amber-600' : 'text-emerald-600' }}">
-                                ₹{{ number_format($inv->balance_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->balance_amount, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold 

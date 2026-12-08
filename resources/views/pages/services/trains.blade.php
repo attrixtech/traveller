@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'IRCTC Train Booking Assistance & Tatkal Desk - thrumble.traveller')
+@section('title', 'IRCTC Train Booking Assistance & Tatkal Desk - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->

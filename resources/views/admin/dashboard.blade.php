@@ -14,7 +14,7 @@
                 <span class="text-slate-300">•</span>
                 <span class="text-xs text-slate-500">{{ now()->format('l, F d, Y') }}</span>
             </div>
-            <h1 class="text-2xl font-bold font-serif text-slate-900">Welcome to thrumble.traveller Command HQ</h1>
+            <h1 class="text-2xl font-bold font-serif text-slate-900">Welcome to {{ config('branding.name') }} Command HQ</h1>
             <p class="text-xs text-slate-500 mt-0.5">Real-time revenue, guest departures, booking pipeline, and team follow-ups.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3">
@@ -39,8 +39,8 @@
                     <i data-lucide="trending-up" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-slate-900">₹{{ number_format($totalRevenue, 2) }}</div>
-            <p class="text-[11px] text-emerald-600 font-semibold mt-1">Collected: ₹{{ number_format($totalPaidRevenue, 2) }}</p>
+            <div class="text-2xl font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalRevenue, 2) }}</div>
+            <p class="text-[11px] text-emerald-600 font-semibold mt-1">Collected: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalPaidRevenue, 2) }}</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -50,8 +50,8 @@
                     <i data-lucide="pie-chart" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-teal-700">₹{{ number_format($grossProfit, 2) }}</div>
-            <p class="text-[11px] text-slate-400 mt-1">Expenses: ₹{{ number_format($totalExpenses, 2) }}</p>
+            <div class="text-2xl font-extrabold text-teal-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($grossProfit, 2) }}</div>
+            <p class="text-[11px] text-slate-400 mt-1">Expenses: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalExpenses, 2) }}</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -61,7 +61,7 @@
                     <i data-lucide="alert-circle" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-rose-600">₹{{ number_format($outstandingPayments, 2) }}</div>
+            <div class="text-2xl font-extrabold text-rose-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($outstandingPayments, 2) }}</div>
             <p class="text-[11px] text-rose-500 font-medium mt-1">Receivables from Pax & Agents</p>
         </div>
 
@@ -181,7 +181,7 @@
                                     </a>
                                 </td>
                                 <td class="py-3 px-6 font-medium text-slate-800">{{ $bk->customer?->name }}</td>
-                                <td class="py-3 px-6 font-bold text-slate-900">₹{{ number_format($bk->total_amount, 2) }}</td>
+                                <td class="py-3 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}</td>
                                 <td class="py-3 px-6">
                                     <span class="px-2 py-0.5 rounded text-[10px] font-bold 
                                         {{ $bk->booking_status == 'confirmed' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700' }}">

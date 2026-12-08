@@ -202,7 +202,7 @@ class AgentPortalController extends Controller
             }
 
             return redirect()->route('agent.bookings')
-                ->with('success', "Booking #{$bookingNumber} confirmed successfully! Commission of ₹".number_format($commAmount, 2).' has been credited to your agency wallet.');
+                ->with('success', "Booking #{$bookingNumber} confirmed successfully! Commission of ".\App\Support\CountryProfile::formatMoney($commAmount).' has been credited to your agency wallet.');
         });
     }
 

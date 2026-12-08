@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Global System & Agency Settings - thrumble.traveller CRM')
+@section('title', 'Global System & Agency Settings - ' . config('branding.name') . ' CRM')
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-6">
@@ -29,23 +29,23 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Company / Legal Entity Name</label>
-                    <input type="text" name="company_name" value="{{ $settings['company_name'] ?? 'thrumble.traveller' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="company_name" value="{{ $settings['company_name'] ?? config('branding.name') }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Agency Support Email</label>
-                    <input type="email" name="company_email" value="{{ $settings['company_email'] ?? 'support@thrumbletraveller.com' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="email" name="company_email" value="{{ $settings['company_email'] ?? \App\Support\CountryProfile::brandEmail('support') }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Primary Hotline / Toll Free</label>
-                    <input type="text" name="company_phone" value="{{ $settings['company_phone'] ?? '+91 11 4567 8900' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="company_phone" value="{{ $settings['company_phone'] ?? \App\Support\CountryProfile::phone() }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">24x7 WhatsApp Desk</label>
-                    <input type="text" name="company_whatsapp" value="{{ $settings['company_whatsapp'] ?? '+91 98765 43210' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="company_whatsapp" value="{{ $settings['company_whatsapp'] ?? \App\Support\CountryProfile::phone() }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div class="md:col-span-2">
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Registered Head Office Address (Appears on Tax Invoices)</label>
-                    <textarea name="company_address" rows="2" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">{{ $settings['company_address'] ?? 'Suite 401-404, Connaught Place, New Delhi - 110001, India' }}</textarea>
+                    <textarea name="company_address" rows="2" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">{{ $settings['company_address'] ?? \App\Support\CountryProfile::fullAddress() }}</textarea>
                 </div>
             </div>
         </div>
@@ -58,8 +58,8 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                    <label class="block text-xs font-semibold text-gray-700 mb-1">GSTIN Number</label>
-                    <input type="text" name="gstin" value="{{ $settings['gstin'] ?? '07AABCB1234F1Z8' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 font-mono">
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">{{ \App\Support\CountryProfile::taxIdLabel() }}</label>
+                    <input type="text" name="gstin" value="{{ $settings['gstin'] ?? \App\Support\CountryProfile::taxId() }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 font-mono">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Primary SAC Code</label>
@@ -99,7 +99,7 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Account Holder Name</label>
-                    <input type="text" name="bank_account_holder" value="{{ $settings['bank_account_holder'] ?? 'thrumble.traveller' }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
+                    <input type="text" name="bank_account_holder" value="{{ $settings['bank_account_holder'] ?? config('branding.name') }}" class="w-full text-sm border border-gray-200 rounded-lg px-3 py-2">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-gray-700 mb-1">Current Account Number</label>

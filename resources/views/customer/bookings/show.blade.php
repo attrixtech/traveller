@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'Booking ' . $booking->booking_reference . ' | thrumble.traveller')
+@section('title', 'Booking ' . $booking->booking_reference . ' | ' . config('branding.name'))
 
 @section('customer_content')
 <!-- Header Bar -->
@@ -120,29 +120,29 @@
             <div class="space-y-2.5 text-xs text-slate-600">
                 <div class="flex justify-between">
                     <span>Base Tour Price</span>
-                    <span class="font-semibold text-slate-800">₹{{ number_format($booking->base_price, 2) }}</span>
+                    <span class="font-semibold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->base_price, 2) }}</span>
                 </div>
                 <div class="flex justify-between">
                     <span>GST (SAC 9985)</span>
-                    <span class="font-semibold text-slate-800">₹{{ number_format($booking->tax_amount, 2) }}</span>
+                    <span class="font-semibold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->tax_amount, 2) }}</span>
                 </div>
                 @if($booking->discount_amount > 0)
                     <div class="flex justify-between text-emerald-600 font-medium">
                         <span>Coupon Discount</span>
-                        <span>- ₹{{ number_format($booking->discount_amount, 2) }}</span>
+                        <span>- {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->discount_amount, 2) }}</span>
                     </div>
                 @endif
                 <div class="pt-2 border-t border-slate-200 flex justify-between font-bold text-slate-900 text-sm">
                     <span>Gross Invoice Total</span>
-                    <span>₹{{ number_format($booking->total_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->total_amount, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-emerald-700 font-bold">
                     <span>Total Paid to Date</span>
-                    <span>₹{{ number_format($booking->paid_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->paid_amount, 2) }}</span>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex justify-between font-extrabold text-sm {{ $booking->balance_amount > 0 ? 'text-amber-600' : 'text-slate-900' }}">
                     <span>Remaining Balance</span>
-                    <span>₹{{ number_format($booking->balance_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->balance_amount, 2) }}</span>
                 </div>
             </div>
         </div>
@@ -157,7 +157,7 @@
                 @forelse($booking->payments as $payment)
                     <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
                         <div>
-                            <p class="font-bold text-slate-900">₹{{ number_format($payment->amount, 2) }}</p>
+                            <p class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($payment->amount, 2) }}</p>
                             <p class="text-[10px] text-slate-400">{{ $payment->payment_reference }} &bull; {{ $payment->payment_method }}</p>
                         </div>
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">

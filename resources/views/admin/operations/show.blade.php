@@ -122,7 +122,7 @@
                         </div>
 
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Contract Cost (₹) *</label>
+                            <label class="block font-semibold text-slate-700 mb-1">Contract Cost ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                             <input type="number" step="0.01" name="cost" required value="5000" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
                         </div>
 
@@ -153,7 +153,7 @@
                     <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Fulfillments on File ({{ $trip->assignments->count() }})
                     </h3>
-                    <span class="text-xs font-bold text-slate-900">Total Supplier Cost: ₹{{ number_format($trip->assignments->sum('cost'), 2) }}</span>
+                    <span class="text-xs font-bold text-slate-900">Total Supplier Cost: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($trip->assignments->sum('cost'), 2) }}</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs text-slate-600">
@@ -162,7 +162,7 @@
                                 <th class="py-3 px-6">Supplier</th>
                                 <th class="py-3 px-6">Type</th>
                                 <th class="py-3 px-6">Details</th>
-                                <th class="py-3 px-6">Cost (INR)</th>
+                                <th class="py-3 px-6">Cost ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                                 <th class="py-3 px-6">Status</th>
                             </tr>
                         </thead>
@@ -172,7 +172,7 @@
                                     <td class="py-3.5 px-6 font-bold text-slate-900">{{ $asg->supplier?->name }}</td>
                                     <td class="py-3.5 px-6 uppercase text-[10px] font-bold text-slate-700">{{ $asg->type }}</td>
                                     <td class="py-3.5 px-6">{{ $asg->details['notes'] ?? 'Standard Fulfillment' }}</td>
-                                    <td class="py-3.5 px-6 font-bold text-slate-900">₹{{ number_format($asg->cost, 2) }}</td>
+                                    <td class="py-3.5 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($asg->cost, 2) }}</td>
                                     <td class="py-3.5 px-6">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">{{ $asg->status }}</span>
                                     </td>

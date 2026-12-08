@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $blog->title . ' - thrumble.traveller Journal')
+@section('title', $blog->title . ' - ' . config('branding.name') . ' Journal')
 
 @section('content')
 <article class="bg-white">
@@ -18,7 +18,7 @@
                 {{ $blog->title }}
             </h1>
             <div class="flex items-center justify-center gap-4 text-xs sm:text-sm text-slate-300">
-                <span>By {{ $blog->author_name ?? 'thrumble.traveller Editors' }}</span>
+                <span>By {{ $blog->author_name ?? (config('branding.name') . ' Editors') }}</span>
                 <span>•</span>
                 <span>{{ $blog->published_at ? \Carbon\Carbon::parse($blog->published_at)->format('F d, Y') : 'Recent' }}</span>
                 <span>•</span>
@@ -47,7 +47,7 @@
                             <i data-lucide="feather" class="w-7 h-7"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-slate-900">{{ $blog->author_name ?? 'thrumble.traveller Travel Desk' }}</h4>
+                            <h4 class="font-bold text-slate-900">{{ $blog->author_name ?? (config('branding.name') . ' Travel Desk') }}</h4>
                             <p class="text-xs text-slate-500">Destination Researcher & Itinerary Specialist</p>
                         </div>
                     </div>

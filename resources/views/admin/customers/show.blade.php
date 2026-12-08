@@ -42,8 +42,8 @@
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Lifetime Spends</span>
-            <div class="text-2xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($customer->bookings->sum('total_amount'), 2) }}</div>
-            <p class="text-[11px] text-slate-400 mt-1">Paid: ₹{{ number_format($customer->payments->sum('amount'), 2) }}</p>
+            <div class="text-2xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->bookings->sum('total_amount'), 2) }}</div>
+            <p class="text-[11px] text-slate-400 mt-1">Paid: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($customer->payments->sum('amount'), 2) }}</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -92,7 +92,7 @@
                                     </td>
                                     <td class="py-3.5 px-6 font-semibold text-slate-800">{{ $bk->package ? $bk->package->title : 'Custom Package' }}</td>
                                     <td class="py-3.5 px-6">{{ $bk->departure_date ? \Carbon\Carbon::parse($bk->departure_date)->format('M d, Y') : 'Open' }}</td>
-                                    <td class="py-3.5 px-6 font-bold text-slate-900">₹{{ number_format($bk->total_amount, 2) }}</td>
+                                    <td class="py-3.5 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}</td>
                                     <td class="py-3.5 px-6">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                             {{ ucfirst($bk->booking_status) }}
@@ -131,7 +131,7 @@
                                 <th class="py-3 px-6">Date</th>
                                 <th class="py-3 px-6">Taxable Value</th>
                                 <th class="py-3 px-6">GST Amount</th>
-                                <th class="py-3 px-6">Total (INR)</th>
+                                <th class="py-3 px-6">Total ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                                 <th class="py-3 px-6 text-right">PDF</th>
                             </tr>
                         </thead>
@@ -140,9 +140,9 @@
                                 <tr class="hover:bg-slate-50/50">
                                     <td class="py-3.5 px-6 font-bold text-slate-900">{{ $inv->invoice_number }}</td>
                                     <td class="py-3.5 px-6">{{ \Carbon\Carbon::parse($inv->invoice_date)->format('M d, Y') }}</td>
-                                    <td class="py-3.5 px-6">₹{{ number_format($inv->subtotal, 2) }}</td>
-                                    <td class="py-3.5 px-6">₹{{ number_format($inv->tax_amount, 2) }}</td>
-                                    <td class="py-3.5 px-6 font-bold text-slate-900">₹{{ number_format($inv->total_amount, 2) }}</td>
+                                    <td class="py-3.5 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->subtotal, 2) }}</td>
+                                    <td class="py-3.5 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->tax_amount, 2) }}</td>
+                                    <td class="py-3.5 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->total_amount, 2) }}</td>
                                     <td class="py-3.5 px-6 text-right">
                                         <a href="{{ route('admin.accounts.invoice.pdf', $inv->id) }}" class="text-teal-600 hover:text-teal-800 font-bold inline-flex items-center gap-1">
                                             <i data-lucide="download" class="w-3 h-3"></i> PDF

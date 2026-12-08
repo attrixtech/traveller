@@ -33,7 +33,7 @@
                     <i data-lucide="wallet" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-emerald-600">₹{{ number_format($agent->wallet_balance, 2) }}</div>
+            <div class="text-2xl font-extrabold text-emerald-600">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->wallet_balance, 2) }}</div>
             <p class="text-[11px] text-slate-400 mt-1">Available for Instant Debits</p>
         </div>
 
@@ -44,8 +44,8 @@
                     <i data-lucide="credit-card" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-slate-900">₹{{ number_format($availableCredit, 2) }}</div>
-            <p class="text-[11px] text-slate-400 mt-1">Limit: ₹{{ number_format($agent->credit_limit, 2) }}</p>
+            <div class="text-2xl font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($availableCredit, 2) }}</div>
+            <p class="text-[11px] text-slate-400 mt-1">Limit: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->credit_limit, 2) }}</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -66,7 +66,7 @@
                     <i data-lucide="percent" class="w-4 h-4"></i>
                 </div>
             </div>
-            <div class="text-2xl font-extrabold text-purple-700">₹{{ number_format($totalCommission, 2) }}</div>
+            <div class="text-2xl font-extrabold text-purple-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCommission, 2) }}</div>
             <p class="text-[11px] text-purple-600 font-semibold mt-1">Rate: {{ $agent->commission_rate }}% Flat</p>
         </div>
     </div>
@@ -95,7 +95,7 @@
                                 <td class="py-3 px-6 font-bold text-slate-900">{{ $bk->booking_number }}</td>
                                 <td class="py-3 px-6 font-semibold text-slate-800">{{ $bk->customer ? $bk->customer->name : 'Walk-in' }}</td>
                                 <td class="py-3 px-6">{{ $bk->package ? $bk->package->title : 'Custom' }}</td>
-                                <td class="py-3 px-6 font-bold text-slate-900">₹{{ number_format($bk->total_amount, 2) }}</td>
+                                <td class="py-3 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}</td>
                                 <td class="py-3 px-6">
                                     <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-800">
                                         {{ ucfirst($bk->booking_status) }}
@@ -124,7 +124,7 @@
                 @forelse($recentCommissions as $comm)
                     <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between text-xs">
                         <div>
-                            <p class="font-bold text-slate-900">+ ₹{{ number_format($comm->commission_amount, 2) }}</p>
+                            <p class="font-bold text-slate-900">+ {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($comm->commission_amount, 2) }}</p>
                             <p class="text-[10px] text-slate-400">{{ $comm->booking?->booking_number }} &bull; {{ $comm->commission_percent }}%</p>
                         </div>
                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">

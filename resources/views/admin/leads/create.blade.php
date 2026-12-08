@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Register New Sales Lead | thrumble.traveller')
+@section('title', 'Register New Sales Lead | ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-4xl mx-auto space-y-6">
@@ -105,7 +105,7 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Approx Budget (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Approx Budget ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" name="budget" value="{{ old('budget') }}"
                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-xs"
                                placeholder="e.g. 75000">

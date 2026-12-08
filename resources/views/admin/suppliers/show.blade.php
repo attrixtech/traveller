@@ -33,7 +33,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900">Trip Service Fulfillments ({{ $supplier->assignments->count() }})</h3>
-            <span class="text-xs font-bold text-slate-900">Total Procured: ₹{{ number_format($supplier->assignments->sum('cost'), 2) }}</span>
+            <span class="text-xs font-bold text-slate-900">Total Procured: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($supplier->assignments->sum('cost'), 2) }}</span>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-600">
@@ -61,7 +61,7 @@
                                 {{ $asg->type }}
                             </td>
                             <td class="py-3.5 px-6 font-bold text-slate-900">
-                                ₹{{ number_format($asg->cost, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($asg->cost, 2) }}
                             </td>
                             <td class="py-3.5 px-6">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Register - thrumble.traveller Club')
+@section('title', 'Register - ' . config('branding.name') . ' Club')
 
 @section('content')
 <div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
@@ -10,7 +10,7 @@
                 <i data-lucide="user-plus" class="w-8 h-8"></i>
             </div>
             <h2 class="text-3xl font-extrabold text-slate-900 font-serif">Create Your Account</h2>
-            <p class="mt-2 text-sm text-slate-600">Join thrumble.traveller for exclusive vacation discounts, saved vouchers & instant booking</p>
+            <p class="mt-2 text-sm text-slate-600">Join {{ config('branding.name') }} for exclusive vacation discounts, saved vouchers & instant booking</p>
         </div>
 
         @if($errors->any())
@@ -103,7 +103,7 @@
 
             <div class="pt-2">
                 <button type="submit" class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-lg text-sm font-bold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-amber-500 transition-all">
-                    Complete Registration & Get ₹5,000 Coupon
+                    Complete Registration & Get {{ \App\Support\CountryProfile::formatMoney(5000, 0) }} Coupon
                 </button>
             </div>
         </form>

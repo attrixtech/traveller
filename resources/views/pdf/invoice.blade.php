@@ -25,6 +25,21 @@
 </head>
 <body>
 
+@php
+    $currencySym = \App\Models\Setting::get('currency_symbol') ?: \App\Support\CountryProfile::currencySymbol();
+    $currencyCode = \App\Models\Setting::get('default_currency') ?: \App\Support\CountryProfile::currencyCode();
+    $companyName = \App\Models\Setting::get('company_name') ?: config('branding.name');
+    $companyAddress = \App\Models\Setting::get('company_address') ?: \App\Support\CountryProfile::fullAddress();
+    $companyPhone = \App\Models\Setting::get('company_phone') ?: \App\Support\CountryProfile::phone();
+    $companyEmail = \App\Models\Setting::get('company_email') ?: \App\Support\CountryProfile::brandEmail('billing');
+    $companyTaxId = \App\Models\Setting::get('company_gstin') ?: \App\Support\CountryProfile::taxId();
+    $taxLabel = \App\Support\CountryProfile::taxLabel();
+    $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+    $bankHolder = \App\Models\Setting::get('bank_account_holder') ?: $companyName;
+    $bankName = \App\Models\Setting::get('bank_name') ?: 'Corporate Bank';
+    $bankAccount = \App\Models\Setting::get('bank_account_number') ?: 'On Request';
+    $bankCode = \App\Models\Setting::get('bank_ifsc') ?: '';
+@endphp
     <table class="header-table">
         <tr>
             <td>
@@ -37,12 +52,13 @@
                 </div>
             </td>
             <td class="company-info">
-                <strong style="font-size: 14px; color: #0f172a;">thrumble.traveller</strong><br>
-                Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
-                State: Delhi (Code: 07) | Country: India<br>
-                <strong>GSTIN:</strong> 07AAACB1234F1Z9<br>
-                <strong>PAN:</strong> AAACB1234F<br>
-                SAC Code: 998551 (Tour Operator Services)
+                <strong style="font-size: 14px; color: #0f172a;">{{ $companyName }}</strong><br>
+                {{ $companyAddress }}<br>
+                Phone: {{ $companyPhone }} | {{ $companyEmail }}<br>
+                @if($companyTaxId)
+                <strong>{{ $taxIdLabel }}:</strong> {{ $companyTaxId }}<br>
+                @endif
+                Country: {{ \App\Support\CountryProfile::countryName() }}
             </td>
         </tr>
     </table>
@@ -57,7 +73,7 @@
                 Phone: {{ $invoice->customer ? $invoice->customer->phone : 'N/A' }}<br>
                 Email: {{ $invoice->customer ? $invoice->customer->email : 'N/A' }}<br>
                 @if($invoice->customer && $invoice->customer->gstin)
-                    <strong>Customer GSTIN:</strong> {{ $invoice->customer->gstin }}
+                    <strong>Customer {{ $taxIdLabel }}:</strong> {{ $invoice->customer->gstin }}
                 @endif
             </td>
             <td style="padding-left: 15px;">
@@ -77,7 +93,7 @@
                 <th style="width: 50%;">Description of Goods / Services</th>
                 <th style="width: 15%;">SAC Code</th>
                 <th style="width: 10%; text-align: center;">Qty</th>
-                <th style="width: 20%;" class="text-right">Taxable Amount (INR)</th>
+                <th style="width: 20%;" class="text-right">Taxable Amount ({{ $currencyCode }})</th>
             </tr>
         </thead>
         <tbody>
@@ -90,7 +106,7 @@
                         </td>
                         <td>998551</td>
                         <td style="text-align: center;">{{ $item['qty'] ?? 1 }}</td>
-                        <td class="text-right">₹{{ number_format($item['amount'] ?? 0, 2) }}</td>
+                        <td class="text-right">{{ $currencySym }}{{ number_format($item['amount'] ?? 0, 2) }}</td>
                     </tr>
                 @endforeach
             @else
@@ -99,7 +115,7 @@
                     <td><strong>{{ $invoice->booking && $invoice->booking->package ? $invoice->booking->package->title : 'Holiday Tour Reservation' }}</strong></td>
                     <td>998551</td>
                     <td style="text-align: center;">1</td>
-                    <td class="text-right">₹{{ number_format($invoice->subtotal, 2) }}</td>
+                    <td class="text-right">{{ $currencySym }}{{ number_format($invoice->subtotal, 2) }}</td>
                 </tr>
             @endif
         </tbody>
@@ -108,61 +124,66 @@
     <table class="totals-table">
         <tr>
             <td>Subtotal Taxable:</td>
-            <td class="text-right">₹{{ number_format($invoice->subtotal, 2) }}</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->subtotal, 2) }}</td>
         </tr>
         @if($invoice->discount_amount > 0)
         <tr>
             <td>Discount Applied:</td>
-            <td class="text-right" style="color:#e11d48;">-₹{{ number_format($invoice->discount_amount, 2) }}</td>
+            <td class="text-right" style="color:#e11d48;">-{{ $currencySym }}{{ number_format($invoice->discount_amount, 2) }}</td>
         </tr>
         @endif
         @if($invoice->cgst_amount > 0)
         <tr>
             <td>CGST (2.5%):</td>
-            <td class="text-right">₹{{ number_format($invoice->cgst_amount, 2) }}</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->cgst_amount, 2) }}</td>
         </tr>
         <tr>
             <td>SGST (2.5%):</td>
-            <td class="text-right">₹{{ number_format($invoice->sgst_amount, 2) }}</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->sgst_amount, 2) }}</td>
         </tr>
         @else
         <tr>
-            <td>GST ({{ $invoice->tax_rate }}%):</td>
-            <td class="text-right">₹{{ number_format($invoice->subtotal * ($invoice->tax_rate / 100), 2) }}</td>
+            <td>{{ $taxLabel }} ({{ $invoice->tax_rate }}%):</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->subtotal * ($invoice->tax_rate / 100), 2) }}</td>
         </tr>
         @endif
         @if($invoice->tcs_amount > 0)
         <tr>
-            <td>TCS u/s 206C(1G) (5%):</td>
-            <td class="text-right">₹{{ number_format($invoice->tcs_amount, 2) }}</td>
+            <td>TCS (5%):</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->tcs_amount, 2) }}</td>
         </tr>
         @endif
         <tr class="grand-total">
-            <td>Grand Total (INR):</td>
-            <td class="text-right">₹{{ number_format($invoice->total_amount, 2) }}</td>
+            <td>Grand Total ({{ $currencyCode }}):</td>
+            <td class="text-right">{{ $currencySym }}{{ number_format($invoice->total_amount, 2) }}</td>
         </tr>
         <tr>
             <td>Amount Received:</td>
-            <td class="text-right" style="color: #059669; font-weight: bold;">₹{{ number_format($invoice->paid_amount, 2) }}</td>
+            <td class="text-right" style="color: #059669; font-weight: bold;">{{ $currencySym }}{{ number_format($invoice->paid_amount, 2) }}</td>
         </tr>
         <tr>
             <td><strong>Balance Payable:</strong></td>
-            <td class="text-right" style="color: #e11d48; font-weight: bold;">₹{{ number_format($invoice->balance_amount, 2) }}</td>
+            <td class="text-right" style="color: #e11d48; font-weight: bold;">{{ $currencySym }}{{ number_format($invoice->balance_amount, 2) }}</td>
         </tr>
     </table>
 
     <div class="bank-details">
         <strong>Bank Electronic Remittance Coordinates:</strong><br>
-        Beneficiary Name: <strong>thrumble.traveller</strong><br>
-        Bank Name: HDFC Bank Ltd | Branch: Connaught Place, New Delhi<br>
-        Current Account Number: 50200098765432 | IFSC Code: HDFC0000045<br>
-        UPI ID: thrumbletraveller@hdfcbank
+        Beneficiary Name: <strong>{{ $bankHolder }}</strong><br>
+        Bank Name: {{ $bankName }}<br>
+        Account Number: {{ $bankAccount }}@if($bankCode) | Routing / IFSC: {{ $bankCode }}@endif
     </div>
 
     <div class="signature-box">
-        For <strong>thrumble.traveller</strong><br><br><br>
+        For <strong>{{ $companyName }}</strong><br><br><br>
         <strong>Authorized Signatory & Accounts Head</strong>
     </div>
+
+    @if(config('branding.powered_by'))
+    <div style="text-align: center; font-size: 9px; color: #94a3b8; margin-top: 20px;">
+        {{ config('branding.powered_by') }}
+    </div>
+    @endif
 
 </body>
 </html>

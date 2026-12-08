@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Central Tour Bookings Master | thrumble.traveller')
+@section('title', 'Central Tour Bookings Master | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -102,10 +102,10 @@
                                 {{ $bk->departure_date ? \Carbon\Carbon::parse($bk->departure_date)->format('M d, Y') : 'Open Date' }}
                             </td>
                             <td class="py-4 px-6 font-bold text-slate-900">
-                                ₹{{ number_format($bk->total_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}
                             </td>
                             <td class="py-4 px-6 font-semibold {{ $bk->balance_amount > 0 ? 'text-amber-600' : 'text-emerald-600' }}">
-                                ₹{{ number_format($bk->balance_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->balance_amount, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold 

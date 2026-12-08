@@ -125,7 +125,7 @@ class BookingManagementController extends Controller
                 'payment_status' => $paymentStatus,
             ]);
 
-            return back()->with('success', 'Payment of ₹'.number_format($amount, 2)." recorded successfully. Receipt #{$payment->payment_number} generated.");
+            return back()->with('success', 'Payment of '.\App\Support\CountryProfile::formatMoney($amount)." recorded successfully. Receipt #{$payment->payment_number} generated.");
         });
     }
 

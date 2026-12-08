@@ -98,7 +98,7 @@
             <!-- Pricing Structure -->
             <div class="pt-4 border-t border-slate-100">
                 <h3 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4 flex items-center gap-2">
-                    <i data-lucide="credit-card" class="w-4 h-4 text-amber-500"></i> Pricing Matrix (INR)
+                    <i data-lucide="credit-card" class="w-4 h-4 text-amber-500"></i> Pricing Matrix ({{ \App\Support\CountryProfile::currencyCode() }})
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us - thrumble.traveller Advisory & Offices')
+@section('title', 'Contact Us - ' . config('branding.name') . ' Advisory & Offices')
 
 @section('content')
 <!-- Hero Section -->
@@ -28,45 +28,46 @@
                         <div class="flex items-start gap-3">
                             <i data-lucide="phone" class="w-4 h-4 text-slate-400 mt-1 shrink-0"></i>
                             <div>
-                                <p class="font-semibold text-slate-800">+91 (011) 4567 8900 / 01</p>
+                                <p class="font-semibold text-slate-800">{{ \App\Models\Setting::get('company_phone') ?: \App\Support\CountryProfile::phone() }}</p>
                                 <p class="text-xs text-slate-500">General Enquiries & Bookings</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
                             <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500 mt-1 shrink-0"></i>
                             <div>
-                                <p class="font-semibold text-slate-800">+91 98765 43210 (WhatsApp)</p>
+                                <p class="font-semibold text-slate-800">{{ \App\Models\Setting::get('company_whatsapp') ?: \App\Support\CountryProfile::phone() }} (WhatsApp)</p>
                                 <p class="text-xs text-slate-500">Instant Itinerary & Rates Desk</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
                             <i data-lucide="mail" class="w-4 h-4 text-slate-400 mt-1 shrink-0"></i>
                             <div>
-                                <p class="font-semibold text-slate-800">holiday@thrumbletraveller.com</p>
-                                <p class="text-xs text-slate-500">Support: support@thrumbletraveller.com</p>
+                                <p class="font-semibold text-slate-800">{{ \App\Models\Setting::get('company_email') ?: \App\Support\CountryProfile::brandEmail() }}</p>
+                                <p class="text-xs text-slate-500">Support: {{ \App\Support\CountryProfile::brandEmail('support') }}</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Delhi HQ Office -->
+                <!-- Corporate HQ Office -->
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                     <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-800 uppercase mb-2">Corporate HQ</span>
-                    <h4 class="font-bold text-slate-900 text-base mb-1">New Delhi Flagship Office</h4>
+                    <h4 class="font-bold text-slate-900 text-base mb-1">{{ \App\Support\CountryProfile::city() }} Flagship Office</h4>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Suite 401-403, Gopal Das Bhawan, 28 Barakhamba Road, Connaught Place, New Delhi - 110001
+                        {{ \App\Models\Setting::get('company_address') ?: \App\Support\CountryProfile::fullAddress() }}
                     </p>
-                    <p class="text-xs text-slate-500 mt-2">Mon - Sat: 09:30 AM – 07:00 PM IST</p>
+                    <p class="text-xs text-slate-500 mt-2">Mon - Sat: 09:30 AM – 07:00 PM</p>
                 </div>
 
-                <!-- Mumbai Branch Office -->
+                <!-- Regional Branch Office -->
+                @php $regionalLoc = \App\Support\CountryProfile::sampleLocation(1); @endphp
                 <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 uppercase mb-2">West India Operations</span>
-                    <h4 class="font-bold text-slate-900 text-base mb-1">Mumbai Regional Office</h4>
+                    <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-blue-100 text-blue-800 uppercase mb-2">Regional Operations</span>
+                    <h4 class="font-bold text-slate-900 text-base mb-1">{{ $regionalLoc['city'] }} Regional Office</h4>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        7th Floor, The Capital, G Block, Bandra Kurla Complex (BKC), Bandra East, Mumbai - 400051
+                        {{ $regionalLoc['full'] }}
                     </p>
-                    <p class="text-xs text-slate-500 mt-2">Mon - Sat: 10:00 AM – 06:30 PM IST</p>
+                    <p class="text-xs text-slate-500 mt-2">Mon - Sat: 10:00 AM – 06:30 PM</p>
                 </div>
             </div>
 

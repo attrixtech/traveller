@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'Traveller Dashboard | thrumble.traveller')
+@section('title', 'Traveller Dashboard | ' . config('branding.name'))
 
 @section('customer_content')
 <!-- Welcome Header -->
@@ -26,7 +26,7 @@
             </div>
         </div>
         <div class="text-2xl font-extrabold text-slate-900">{{ $totalBookings }}</div>
-        <p class="text-[11px] text-slate-400 mt-1">Booked with thrumble.traveller</p>
+        <p class="text-[11px] text-slate-400 mt-1">Booked with {{ config('branding.name') }}</p>
     </div>
 
     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
@@ -36,7 +36,7 @@
                 <i data-lucide="credit-card" class="w-4 h-4"></i>
             </div>
         </div>
-        <div class="text-2xl font-extrabold text-slate-900">₹{{ number_format($pendingPayments, 2) }}</div>
+        <div class="text-2xl font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pendingPayments, 2) }}</div>
         <p class="text-[11px] text-amber-600 font-medium mt-1">Outstanding Balance</p>
     </div>
 
@@ -123,7 +123,7 @@
                             {{ $booking->departure_date ? \Carbon\Carbon::parse($booking->departure_date)->format('M d, Y') : 'Open Date' }}
                         </td>
                         <td class="py-4 px-6 font-bold text-slate-900">
-                            ₹{{ number_format($booking->total_amount, 2) }}
+                            {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->total_amount, 2) }}
                         </td>
                         <td class="py-4 px-6">
                             <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold 

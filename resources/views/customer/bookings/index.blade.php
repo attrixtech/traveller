@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'My Tour Bookings | thrumble.traveller')
+@section('title', 'My Tour Bookings | ' . config('branding.name'))
 
 @section('customer_content')
 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -45,10 +45,10 @@
                             {{ $booking->adults_count }} Adults {{ $booking->children_count > 0 ? '+ ' . $booking->children_count . ' Child' : '' }}
                         </td>
                         <td class="py-4 px-6 font-bold text-slate-900">
-                            ₹{{ number_format($booking->total_amount, 2) }}
+                            {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->total_amount, 2) }}
                         </td>
                         <td class="py-4 px-6 font-semibold {{ $booking->balance_amount > 0 ? 'text-amber-600' : 'text-emerald-600' }}">
-                            ₹{{ number_format($booking->balance_amount, 2) }}
+                            {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->balance_amount, 2) }}
                         </td>
                         <td class="py-4 px-6">
                             <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold 
@@ -67,7 +67,7 @@
                         <td colspan="8" class="py-12 text-center text-slate-400">
                             <i data-lucide="calendar" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
                             <p class="font-medium text-slate-600">No bookings found</p>
-                            <p class="text-[11px] mt-1">Start planning your next getaway with thrumble.traveller.</p>
+                            <p class="text-[11px] mt-1">Start planning your next getaway with {{ config('branding.name') }}.</p>
                         </td>
                     </tr>
                 @endforelse

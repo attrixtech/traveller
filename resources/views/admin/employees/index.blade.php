@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Staff & Employee Directory - thrumble.traveller CRM')
+@section('title', 'Staff & Employee Directory - ' . config('branding.name') . ' CRM')
 
 @section('content')
 <div class="space-y-6">
@@ -92,7 +92,7 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-right font-medium text-gray-900">
-                                ₹{{ number_format($emp->sales_target ?? 0) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($emp->sales_target ?? 0) }}
                             </td>
                             <td class="px-6 py-4 text-center font-medium text-gray-700">
                                 {{ $emp->commission_rate ? $emp->commission_rate . '%' : '0%' }}

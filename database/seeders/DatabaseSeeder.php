@@ -39,6 +39,7 @@ use App\Models\Trip;
 use App\Models\TripAssignment;
 use App\Models\User;
 use App\Models\VisaApplication;
+use App\Support\CountryProfile;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -47,6 +48,36 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $brandName = CountryProfile::brandName();
+        $brandTagline = (string) config('branding.tagline', 'Travel & Tour Operations Management');
+        $seedCountry = CountryProfile::seedCode();
+        $hqLoc = [
+            'street' => CountryProfile::street($seedCountry),
+            'city' => CountryProfile::city($seedCountry),
+            'state' => CountryProfile::state($seedCountry),
+            'postal_code' => CountryProfile::postalCode($seedCountry),
+            'country' => CountryProfile::countryName($seedCountry),
+            'full' => CountryProfile::fullAddress($seedCountry),
+        ];
+        $branchLoc = CountryProfile::sampleLocation(1, $seedCountry);
+        $agentLoc = CountryProfile::sampleLocation(2, $seedCountry);
+        $customerLoc = CountryProfile::sampleLocation(3, $seedCountry);
+        $lead2Loc = CountryProfile::sampleLocation(4, $seedCountry);
+
+        $customerFullName = CountryProfile::samplePerson(3, $seedCountry);
+        $customerNameParts = explode(' ', $customerFullName, 2);
+        $customerFirst = $customerNameParts[0];
+        $customerLast = $customerNameParts[1] ?? 'Traveller';
+
+        $spouseFullName = CountryProfile::samplePerson(4, $seedCountry);
+        $spouseNameParts = explode(' ', $spouseFullName, 2);
+        $spouseFirst = $spouseNameParts[0];
+        $spouseLast = $spouseNameParts[1] ?? $customerLast;
+
+        $taxLabel = CountryProfile::taxLabel($seedCountry);
+        $taxRateVal = CountryProfile::taxRate($seedCountry);
+        $currencyCode = CountryProfile::currencyCode($seedCountry);
+        $currencySymbol = CountryProfile::currencySymbol($seedCountry);
         // 1. Roles & Permissions
         $roles = [
             ['name' => 'Super Admin', 'slug' => 'super_admin', 'description' => 'Complete control over all CRM and portal modules'],
@@ -69,25 +100,25 @@ class DatabaseSeeder extends Seeder
         $customerRole = Role::where('slug', 'customer')->first();
 
         // 2. Branches
-        $branchDelhi = Branch::firstOrCreate(['code' => 'DEL-01'], [
-            'name' => 'New Delhi Head Office',
-            'code' => 'DEL-01',
-            'city' => 'New Delhi',
-            'state' => 'Delhi',
-            'phone' => '+91 11 4567 8900',
-            'email' => 'delhi@thrumbletraveller.com',
-            'address' => 'Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001',
+        $branchDelhi = Branch::firstOrCreate(['code' => 'HQ-01'], [
+            'name' => $hqLoc['city'].' Head Office',
+            'code' => 'HQ-01',
+            'city' => $hqLoc['city'],
+            'state' => $hqLoc['state'],
+            'phone' => CountryProfile::phone($seedCountry),
+            'email' => CountryProfile::brandEmail('hq'),
+            'address' => $hqLoc['full'],
             'is_active' => true,
         ]);
 
-        $branchMumbai = Branch::firstOrCreate(['code' => 'BOM-01'], [
-            'name' => 'Mumbai Western Hub',
-            'code' => 'BOM-01',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'phone' => '+91 22 2890 1234',
-            'email' => 'mumbai@thrumbletraveller.com',
-            'address' => 'Unit 302, Maker Chambers V, Nariman Point, Mumbai - 400021',
+        $branchMumbai = Branch::firstOrCreate(['code' => 'BR-02'], [
+            'name' => $branchLoc['city'].' Regional Hub',
+            'code' => 'BR-02',
+            'city' => $branchLoc['city'],
+            'state' => $branchLoc['state'],
+            'phone' => CountryProfile::samplePhone(1, $seedCountry),
+            'email' => CountryProfile::brandEmail('regional'),
+            'address' => $branchLoc['full'],
             'is_active' => true,
         ]);
 
@@ -97,27 +128,29 @@ class DatabaseSeeder extends Seeder
         $deptAccounts = Department::firstOrCreate(['code' => 'ACC'], ['name' => 'Accounts & Taxation', 'code' => 'ACC']);
 
         // 4. Core Users
-        $superAdminUser = User::firstOrCreate(['email' => 'admin@thrumbletraveller.com'], [
-            'name' => 'Vikramaditya Singhania',
-            'email' => 'admin@thrumbletraveller.com',
+        $adminEmail = CountryProfile::demoEmail('admin');
+        $superAdminUser = User::firstOrCreate(['email' => $adminEmail], [
+            'name' => CountryProfile::samplePerson(0, $seedCountry),
+            'email' => $adminEmail,
             'password' => Hash::make('password'),
-            'phone' => '+91 98100 12345',
+            'phone' => CountryProfile::phone($seedCountry),
             'role' => 'super_admin',
-            'city' => 'New Delhi',
-            'state' => 'Delhi',
-            'country' => 'India',
+            'city' => $hqLoc['city'],
+            'state' => $hqLoc['state'],
+            'country' => $hqLoc['country'],
         ]);
         $superAdminUser->roles()->sync([$superAdminRole->id]);
 
-        $salesUser = User::firstOrCreate(['email' => 'sales@thrumbletraveller.com'], [
-            'name' => 'Ananya Deshmukh',
-            'email' => 'sales@thrumbletraveller.com',
+        $salesEmail = CountryProfile::demoEmail('sales');
+        $salesUser = User::firstOrCreate(['email' => $salesEmail], [
+            'name' => CountryProfile::samplePerson(1, $seedCountry),
+            'email' => $salesEmail,
             'password' => Hash::make('password'),
-            'phone' => '+91 98200 54321',
+            'phone' => CountryProfile::samplePhone(1, $seedCountry),
             'role' => 'staff',
-            'city' => 'Mumbai',
-            'state' => 'Maharashtra',
-            'country' => 'India',
+            'city' => $branchLoc['city'],
+            'state' => $branchLoc['state'],
+            'country' => $branchLoc['country'],
         ]);
         $salesUser->roles()->sync([$adminRole->id]);
 
@@ -133,97 +166,99 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        $agentUser = User::firstOrCreate(['email' => 'agent@shreetravels.com'], [
-            'name' => 'Rajesh Kothari',
-            'email' => 'agent@shreetravels.com',
+        $agentEmail = CountryProfile::demoEmail('agent');
+        $agentUser = User::firstOrCreate(['email' => $agentEmail], [
+            'name' => CountryProfile::samplePerson(2, $seedCountry),
+            'email' => $agentEmail,
             'password' => Hash::make('password'),
-            'phone' => '+91 94250 99887',
+            'phone' => CountryProfile::samplePhone(2, $seedCountry),
             'role' => 'agent',
-            'city' => 'Ahmedabad',
-            'state' => 'Gujarat',
-            'country' => 'India',
+            'city' => $agentLoc['city'],
+            'state' => $agentLoc['state'],
+            'country' => $agentLoc['country'],
         ]);
         $agentUser->roles()->sync([$agentRole->id]);
 
-        $agent = Agent::firstOrCreate(['agency_code' => 'AGT-GJ-101'], [
+        $agent = Agent::firstOrCreate(['agency_code' => 'AGT-101'], [
             'user_id' => $agentUser->id,
-            'agency_name' => 'Shree Travels & Holidays Ltd',
-            'agency_code' => 'AGT-GJ-101',
-            'owner_name' => 'Rajesh Kothari',
-            'email' => 'agent@shreetravels.com',
-            'phone' => '+91 94250 99887',
-            'city' => 'Ahmedabad',
-            'state' => 'Gujarat',
-            'gstin' => '24AAACS1234F1Z8',
+            'agency_name' => CountryProfile::sampleCompany(0, $seedCountry),
+            'agency_code' => 'AGT-101',
+            'owner_name' => CountryProfile::samplePerson(2, $seedCountry),
+            'email' => $agentEmail,
+            'phone' => CountryProfile::samplePhone(2, $seedCountry),
+            'city' => $agentLoc['city'],
+            'state' => $agentLoc['state'],
+            'gstin' => CountryProfile::sampleTaxId(0, $seedCountry),
             'credit_limit' => 500000.00,
             'used_credit' => 125000.00,
             'wallet_balance' => 45000.00,
             'commission_rate' => 7.50,
             'status' => 'approved',
             'approved_at' => Carbon::now()->subMonths(6),
-            'notes' => 'Top performing tier-1 partner agency in Gujarat region',
+            'notes' => 'Top performing tier-1 partner agency in '.$agentLoc['state'].' region',
         ]);
 
-        $customerUser = User::firstOrCreate(['email' => 'rahul.sharma@gmail.com'], [
-            'name' => 'Rahul Sharma',
-            'email' => 'rahul.sharma@gmail.com',
+        $customerEmail = CountryProfile::demoEmail('customer');
+        $customerUser = User::firstOrCreate(['email' => $customerEmail], [
+            'name' => $customerFullName,
+            'email' => $customerEmail,
             'password' => Hash::make('password'),
-            'phone' => '+91 98765 43210',
+            'phone' => CountryProfile::samplePhone(3, $seedCountry),
             'role' => 'customer',
-            'city' => 'Bengaluru',
-            'state' => 'Karnataka',
-            'country' => 'India',
+            'city' => $customerLoc['city'],
+            'state' => $customerLoc['state'],
+            'country' => $customerLoc['country'],
         ]);
         $customerUser->roles()->sync([$customerRole->id]);
 
         $customer = Customer::firstOrCreate(['customer_code' => 'CUST-2026-001'], [
             'user_id' => $customerUser->id,
             'customer_code' => 'CUST-2026-001',
-            'name' => 'Rahul Sharma',
-            'email' => 'rahul.sharma@gmail.com',
-            'phone' => '+91 98765 43210',
-            'alternate_phone' => '+91 80 2345 6789',
+            'name' => $customerFullName,
+            'email' => $customerEmail,
+            'phone' => CountryProfile::samplePhone(3, $seedCountry),
+            'alternate_phone' => CountryProfile::samplePhone(4, $seedCountry),
             'passport_number' => 'Z9876543',
             'passport_expiry' => Carbon::now()->addYears(5),
             'dob' => Carbon::parse('1988-06-15'),
             'gender' => 'Male',
-            'address' => 'Flat 402, Brigade Gateway, Malleshwaram West',
-            'city' => 'Bengaluru',
-            'state' => 'Karnataka',
-            'country' => 'India',
-            'pincode' => '560055',
-            'gstin' => '29ABCDE1234F1Z5',
+            'address' => $customerLoc['street'],
+            'city' => $customerLoc['city'],
+            'state' => $customerLoc['state'],
+            'country' => $customerLoc['country'],
+            'pincode' => $customerLoc['postal_code'],
+            'gstin' => CountryProfile::sampleTaxId(1, $seedCountry),
             'status' => 'active',
             'notes' => 'Frequent holiday traveller, prefers 4-star and 5-star properties with breakfast included.',
         ]);
 
         CustomerPassenger::firstOrCreate(['passport_number' => 'Z9876543'], [
             'customer_id' => $customer->id,
-            'first_name' => 'Rahul',
-            'last_name' => 'Sharma',
+            'first_name' => $customerFirst,
+            'last_name' => $customerLast,
             'gender' => 'Male',
             'dob' => Carbon::parse('1988-06-15'),
             'relationship' => 'self',
             'passport_number' => 'Z9876543',
             'passport_expiry' => Carbon::now()->addYears(5),
-            'passport_country' => 'India',
+            'passport_country' => $hqLoc['country'],
         ]);
 
         CustomerPassenger::firstOrCreate(['passport_number' => 'Z8765432'], [
             'customer_id' => $customer->id,
-            'first_name' => 'Pooja',
-            'last_name' => 'Sharma',
+            'first_name' => $spouseFirst,
+            'last_name' => $spouseLast,
             'gender' => 'Female',
             'dob' => Carbon::parse('1991-09-22'),
             'relationship' => 'spouse',
             'passport_number' => 'Z8765432',
             'passport_expiry' => Carbon::now()->addYears(6),
-            'passport_country' => 'India',
+            'passport_country' => $hqLoc['country'],
         ]);
 
-        // 5. Tax Rates (Indian GST / TCS)
-        TaxRate::firstOrCreate(['name' => 'GST on Tour Packages (5%)'], [
-            'name' => 'GST on Tour Packages (5%)',
+        // 5. Tax Rates
+        TaxRate::firstOrCreate(['name' => $taxLabel.' on Tour Packages (5%)'], [
+            'name' => $taxLabel.' on Tour Packages (5%)',
             'type' => 'gst',
             'rate_percent' => 5.00,
             'cgst_percent' => 2.50,
@@ -233,13 +268,13 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        TaxRate::firstOrCreate(['name' => 'GST on Travel Agency Commission (18%)'], [
-            'name' => 'GST on Travel Agency Commission (18%)',
+        TaxRate::firstOrCreate(['name' => $taxLabel.' on Travel Agency Commission ('.$taxRateVal.'%)'], [
+            'name' => $taxLabel.' on Travel Agency Commission ('.$taxRateVal.'%)',
             'type' => 'gst',
-            'rate_percent' => 18.00,
-            'cgst_percent' => 9.00,
-            'sgst_percent' => 9.00,
-            'igst_percent' => 18.00,
+            'rate_percent' => $taxRateVal,
+            'cgst_percent' => round($taxRateVal / 2, 2),
+            'sgst_percent' => round($taxRateVal / 2, 2),
+            'igst_percent' => $taxRateVal,
             'hsn_sac_code' => '998559',
             'is_active' => true,
         ]);
@@ -582,7 +617,7 @@ class DatabaseSeeder extends Seeder
             ],
             'exclusions' => [
                 'International flights (can be bundled upon request)',
-                'UAE tourist visa fee (₹6,500 assistance available)',
+                'UAE tourist visa fee ('.CountryProfile::formatMoney(6500, 0, $seedCountry).' assistance available)',
                 'Lunch & extra personal shopping expenses',
                 '5% TCS and 5% GST',
             ],
@@ -607,10 +642,10 @@ class DatabaseSeeder extends Seeder
         $lead1 = Lead::firstOrCreate(['lead_number' => 'LEAD-2026-001'], [
             'lead_number' => 'LEAD-2026-001',
             'customer_id' => $customer->id,
-            'name' => 'Rahul Sharma',
-            'email' => 'rahul.sharma@gmail.com',
-            'phone' => '+91 98765 43210',
-            'departure_city' => 'Bengaluru',
+            'name' => $customerFullName,
+            'email' => $customerEmail,
+            'phone' => CountryProfile::samplePhone(3, $seedCountry),
+            'departure_city' => $customerLoc['city'],
             'destination' => 'Kashmir',
             'lead_source_id' => $srcWebsite->id,
             'assigned_to' => $salesUser->id,
@@ -641,15 +676,15 @@ class DatabaseSeeder extends Seeder
             'user_id' => $salesUser->id,
             'type' => 'quotation',
             'summary' => 'Quotation Sent',
-            'details' => 'Detailed 5N/6D quotation sent via WhatsApp and Email for ₹55,000 all inclusive.',
+            'details' => 'Detailed 5N/6D quotation sent via WhatsApp and Email for '.CountryProfile::formatMoney(55000, 0, $seedCountry).' all inclusive.',
         ]);
 
         $lead2 = Lead::firstOrCreate(['lead_number' => 'LEAD-2026-002'], [
             'lead_number' => 'LEAD-2026-002',
-            'name' => 'Meera Nair',
-            'email' => 'meera.nair@hotmail.com',
-            'phone' => '+91 98450 11223',
-            'departure_city' => 'Kochi',
+            'name' => CountryProfile::samplePerson(5, $seedCountry),
+            'email' => CountryProfile::demoEmail('lead2'),
+            'phone' => CountryProfile::samplePhone(5, $seedCountry),
+            'departure_city' => $lead2Loc['city'],
             'destination' => 'Dubai',
             'lead_source_id' => $srcWhatsApp->id,
             'assigned_to' => $salesUser->id,
@@ -681,7 +716,7 @@ class DatabaseSeeder extends Seeder
             'infants' => 0,
             'selling_amount' => 43998.00,
             'discount_amount' => 2000.00,
-            'tax_amount' => 2099.90, // 5% GST
+            'tax_amount' => 2099.90, // 5% Tax
             'total_amount' => 44097.90,
             'paid_amount' => 20000.00,
             'balance_amount' => 24097.90,
@@ -690,29 +725,29 @@ class DatabaseSeeder extends Seeder
             'assigned_to' => $salesUser->id,
             'booking_status' => 'confirmed',
             'payment_status' => 'partially_paid',
-            'notes' => 'Advance ₹20,000 received via UPI. Houseboat room flower decoration requested.',
+            'notes' => 'Advance '.CountryProfile::formatMoney(20000, 0, $seedCountry).' received via bank transfer. Houseboat room flower decoration requested.',
         ]);
 
-        BookingPassenger::firstOrCreate(['booking_id' => $booking->id, 'first_name' => 'Rahul'], [
+        BookingPassenger::firstOrCreate(['booking_id' => $booking->id, 'first_name' => $customerFirst], [
             'booking_id' => $booking->id,
-            'first_name' => 'Rahul',
-            'last_name' => 'Sharma',
+            'first_name' => $customerFirst,
+            'last_name' => $customerLast,
             'gender' => 'Male',
             'dob' => Carbon::parse('1988-06-15'),
             'type' => 'adult',
             'passport_number' => 'Z9876543',
-            'meal_preference' => 'North Indian Vegetarian',
+            'meal_preference' => 'Vegetarian',
         ]);
 
-        BookingPassenger::firstOrCreate(['booking_id' => $booking->id, 'first_name' => 'Pooja'], [
+        BookingPassenger::firstOrCreate(['booking_id' => $booking->id, 'first_name' => $spouseFirst], [
             'booking_id' => $booking->id,
-            'first_name' => 'Pooja',
-            'last_name' => 'Sharma',
+            'first_name' => $spouseFirst,
+            'last_name' => $spouseLast,
             'gender' => 'Female',
             'dob' => Carbon::parse('1991-09-22'),
             'type' => 'adult',
             'passport_number' => 'Z8765432',
-            'meal_preference' => 'Jain Vegetarian',
+            'meal_preference' => 'Vegetarian',
         ]);
 
         BookingVoucher::firstOrCreate(['voucher_number' => 'VCH-KAS-1001'], [
@@ -752,7 +787,7 @@ class DatabaseSeeder extends Seeder
                 ['description' => 'Magical Kashmir 5N/6D Package (2 Adults)', 'qty' => 1, 'rate' => 43998.00, 'amount' => 43998.00],
                 ['description' => 'Loyalty Discount Voucher', 'qty' => 1, 'rate' => -2000.00, 'amount' => -2000.00],
             ],
-            'notes' => 'Balance ₹24,097.90 due before departure.',
+            'notes' => 'Balance '.CountryProfile::formatMoney(24097.90, 2, $seedCountry).' due before departure.',
             'created_by' => $superAdminUser->id,
         ]);
 
@@ -857,7 +892,7 @@ class DatabaseSeeder extends Seeder
             'customer_id' => $customer->id,
             'country_id' => $countryUAE->id,
             'visa_category' => 'tourist',
-            'applicant_name' => 'Rahul Sharma',
+            'applicant_name' => $customerFullName,
             'passport_number' => 'Z9876543',
             'passport_expiry' => Carbon::now()->addYears(5),
             'travel_date' => Carbon::now()->addDays(45),
@@ -869,26 +904,26 @@ class DatabaseSeeder extends Seeder
             'expected_date' => Carbon::now()->subDays(1),
             'actual_date' => Carbon::now()->subDays(1),
             'remarks' => '30 Days Single Entry Tourist Visa issued by GDRFA Dubai.',
-            'contact_phone' => '+91 98765 43210',
-            'contact_email' => 'rahul.sharma@gmail.com',
+            'contact_phone' => CountryProfile::samplePhone(3, $seedCountry),
+            'contact_email' => $customerEmail,
         ]);
 
         PassportApplication::firstOrCreate(['application_number' => 'PASS-2026-0001'], [
             'application_number' => 'PASS-2026-0001',
             'customer_id' => $customer->id,
             'service_type' => 'renewal',
-            'applicant_name' => 'Pooja Sharma',
+            'applicant_name' => $spouseFullName,
             'gender' => 'Female',
             'dob' => Carbon::parse('1991-09-22'),
-            'place_of_birth' => 'Bengaluru, Karnataka',
+            'place_of_birth' => $customerLoc['city'].', '.$customerLoc['state'],
             'assigned_to' => $salesUser->id,
             'appointment_date' => Carbon::now()->addDays(7),
-            'appointment_location' => 'Passport Seva Kendra (PSK), Lalbagh Road, Bengaluru',
+            'appointment_location' => 'Passport Office, '.$customerLoc['city'],
             'status' => 'appointment_scheduled',
             'fee' => 2500.00,
             'remarks' => 'Document checklist verified. Slot booked for 10:30 AM.',
-            'contact_phone' => '+91 98765 43210',
-            'contact_email' => 'rahul.sharma@gmail.com',
+            'contact_phone' => CountryProfile::samplePhone(3, $seedCountry),
+            'contact_email' => $customerEmail,
         ]);
 
         // 14. CMS Banners, Testimonials, Blogs & FAQs
@@ -914,20 +949,20 @@ class DatabaseSeeder extends Seeder
             'sort_order' => 2,
         ]);
 
-        Testimonial::firstOrCreate(['name' => 'Dr. Arvind Swaminathan'], [
-            'name' => 'Dr. Arvind Swaminathan',
-            'designation_or_city' => 'Senior Surgeon, Chennai',
+        Testimonial::firstOrCreate(['name' => CountryProfile::samplePerson(6, $seedCountry)], [
+            'name' => CountryProfile::samplePerson(6, $seedCountry),
+            'designation_or_city' => 'Senior Consultant, '.CountryProfile::sampleLocation(5, $seedCountry)['city'],
             'rating' => 5,
-            'content' => 'thrumble.traveller organized our family vacation to Kashmir flawlessly. The private Innova was spotless, hotels were top-class, and the Dal Lake houseboat evening was unforgettable. Highly recommended!',
+            'content' => $brandName.' organized our family vacation to Kashmir flawlessly. The private vehicle was spotless, hotels were top-class, and the Dal Lake houseboat evening was unforgettable. Highly recommended!',
             'avatar' => 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
             'destination_visited' => 'Kashmir & Gulmarg',
             'is_featured' => true,
             'is_active' => true,
         ]);
 
-        Testimonial::firstOrCreate(['name' => 'Sunita & Deepak Singhal'], [
-            'name' => 'Sunita & Deepak Singhal',
-            'designation_or_city' => 'Gurugram',
+        Testimonial::firstOrCreate(['name' => CountryProfile::samplePerson(7, $seedCountry)], [
+            'name' => CountryProfile::samplePerson(7, $seedCountry),
+            'designation_or_city' => CountryProfile::sampleLocation(6, $seedCountry)['city'],
             'rating' => 5,
             'content' => 'Our Dubai trip was arranged down to the finest detail. Visas were approved in 48 hours, private desert safari was thrilling, and the support team was available on WhatsApp 24/7.',
             'avatar' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
@@ -964,9 +999,9 @@ class DatabaseSeeder extends Seeder
             'meta_description' => 'Fast Dubai tourist visa for Indian travelers. Learn documents, fees, processing time and online assistance.',
         ]);
 
-        Faq::firstOrCreate(['question' => 'How do I book a tour package with thrumble.traveller?'], [
+        Faq::firstOrCreate(['question' => 'How do I book a tour package with '.$brandName.'?'], [
             'category' => 'booking',
-            'question' => 'How do I book a tour package with thrumble.traveller?',
+            'question' => 'How do I book a tour package with '.$brandName.'?',
             'answer' => 'You can browse any domestic or international package on our website, select your preferred departure date, and click "Book Now" or "Enquire Now". You can pay a 25% advance to secure your booking, and our assigned travel consultant will coordinate your itinerary, vouchers, and flights.',
             'sort_order' => 1,
             'is_active' => true,
@@ -975,7 +1010,7 @@ class DatabaseSeeder extends Seeder
         Faq::firstOrCreate(['question' => 'What is the payment policy for holiday packages?'], [
             'category' => 'payment',
             'question' => 'What is the payment policy for holiday packages?',
-            'answer' => 'We require 25% at the time of booking confirmation, 50% thirty days prior to departure, and the remaining 25% balance fifteen days before travel. We accept UPI, Net Banking (IMPS/NEFT), Credit/Debit Cards, and Razorpay.',
+            'answer' => 'We require 25% at the time of booking confirmation, 50% thirty days prior to departure, and the remaining 25% balance fifteen days before travel. We accept bank transfers, credit/debit cards, and online payment gateways.',
             'sort_order' => 2,
             'is_active' => true,
         ]);
@@ -983,15 +1018,15 @@ class DatabaseSeeder extends Seeder
         Faq::firstOrCreate(['question' => 'Do you provide Visa and Passport assistance?'], [
             'category' => 'visa',
             'question' => 'Do you provide Visa and Passport assistance?',
-            'answer' => 'Yes! We have a dedicated visa department assisting Indian citizens with Dubai, Thailand, Singapore, Bali, Schengen, UK, and USA visa filing, document vetting, and PSK passport appointments.',
+            'answer' => 'Yes! We have a dedicated visa department assisting travellers with Dubai, Thailand, Singapore, Bali, Schengen, UK, and USA visa filing, document vetting, and passport appointments.',
             'sort_order' => 3,
             'is_active' => true,
         ]);
 
         // Coupons
-        Coupon::firstOrCreate(['code' => 'THRUMBLE5000'], [
-            'code' => 'THRUMBLE5000',
-            'description' => 'Flat ₹5,000 off on international holiday bookings above ₹50,000',
+        Coupon::firstOrCreate(['code' => 'TRAVEL5000'], [
+            'code' => 'TRAVEL5000',
+            'description' => 'Flat '.CountryProfile::formatMoney(5000, 0, $seedCountry).' off on international holiday bookings above '.CountryProfile::formatMoney(50000, 0, $seedCountry),
             'discount_type' => 'fixed',
             'discount_value' => 5000.00,
             'min_spend' => 50000.00,
@@ -1004,7 +1039,7 @@ class DatabaseSeeder extends Seeder
 
         Coupon::firstOrCreate(['code' => 'WELCOME10'], [
             'code' => 'WELCOME10',
-            'description' => '10% instant discount (up to ₹2,500) on your first holiday package',
+            'description' => '10% instant discount (up to '.CountryProfile::formatMoney(2500, 0, $seedCountry).') on your first holiday package',
             'discount_type' => 'percentage',
             'discount_value' => 10.00,
             'min_spend' => 15000.00,
@@ -1017,15 +1052,16 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // General Settings
-        Setting::set('site_name', 'thrumble.traveller', 'general', true);
-        Setting::set('company_phone', '+91 11 4567 8900', 'contact', true);
-        Setting::set('company_whatsapp', '+91 98100 12345', 'contact', true);
-        Setting::set('company_email', 'contact@thrumbletraveller.com', 'contact', true);
-        Setting::set('company_address', 'Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001', 'contact', true);
-        Setting::set('company_gstin', '07AAACB1234F1Z9', 'finance', true);
-        Setting::set('default_currency', 'INR', 'finance', true);
-        Setting::set('currency_symbol', '₹', 'finance', true);
-        Setting::set('meta_title', 'thrumble.traveller | Leading Indian Tour Operator & Travel Agency ERP', 'seo', true);
+        Setting::set('site_name', $brandName, 'general', true);
+        Setting::set('company_name', $brandName, 'general', true);
+        Setting::set('company_phone', CountryProfile::phone($seedCountry), 'contact', true);
+        Setting::set('company_whatsapp', CountryProfile::phone($seedCountry), 'contact', true);
+        Setting::set('company_email', CountryProfile::brandEmail(), 'contact', true);
+        Setting::set('company_address', $hqLoc['full'], 'contact', true);
+        Setting::set('company_gstin', CountryProfile::taxId($seedCountry), 'finance', true);
+        Setting::set('default_currency', $currencyCode, 'finance', true);
+        Setting::set('currency_symbol', $currencySymbol, 'finance', true);
+        Setting::set('meta_title', $brandName.' | '.$brandTagline, 'seo', true);
         Setting::set('meta_description', 'Book domestic & international holiday packages, flight assistance, visa filing, hotel vouchers and B2B agent solutions.', 'seo', true);
 
         // Rich Packages and Travel Stories

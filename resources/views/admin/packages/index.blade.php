@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Holiday Packages & Tariffs | thrumble.traveller')
+@section('title', 'Holiday Packages & Tariffs | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -80,9 +80,9 @@
                                 {{ $pkg->duration_days }}D / {{ $pkg->duration_nights }}N
                             </td>
                             <td class="py-4 px-6">
-                                <span class="font-bold text-slate-900">₹{{ number_format($pkg->discount_price ?: $pkg->adult_price, 2) }}</span>
+                                <span class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->discount_price ?: $pkg->adult_price, 2) }}</span>
                                 @if($pkg->discount_price)
-                                    <span class="line-through text-[10px] text-slate-400 block">₹{{ number_format($pkg->adult_price, 2) }}</span>
+                                    <span class="line-through text-[10px] text-slate-400 block">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->adult_price, 2) }}</span>
                                 @endif
                             </td>
                             <td class="py-4 px-6 text-center">

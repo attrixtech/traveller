@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Us - thrumble.traveller Premier Travel DMC & Tour Operator')
+@section('title', 'About Us - ' . config('branding.name') . ' Premier Travel DMC & Tour Operator')
 
 @section('content')
 <!-- Hero Section -->
@@ -17,7 +17,7 @@
             Crafting Unforgettable Journeys <br><span class="text-amber-400">Across Incredible India & The World</span>
         </h1>
         <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
-            Founded with a passion for soulful explorations, thrumble.traveller is a licensed IATA accredited destination management company delivering personalized domestic & international luxury vacations, corporate MICE, and seamless travel logistics.
+            Founded with a passion for soulful explorations, {{ config('branding.name') }} is a licensed IATA accredited destination management company delivering personalized domestic & international luxury vacations, corporate MICE, and seamless travel logistics.
         </p>
     </div>
 </section>
@@ -51,7 +51,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">Why Modern Travellers Trust thrumble.traveller</h2>
+                <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">Why Modern Travellers Trust {{ config('branding.name') }}</h2>
                 <div class="space-y-6">
                     <div class="flex items-start gap-4">
                         <div class="p-3 bg-amber-100 text-amber-600 rounded-xl mt-1 shrink-0">

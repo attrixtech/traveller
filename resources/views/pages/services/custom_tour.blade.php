@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Bespoke Custom Holiday Itinerary Planner - thrumble.traveller')
+@section('title', 'Bespoke Custom Holiday Itinerary Planner - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->
@@ -176,12 +176,12 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Approx. Budget Per Person (₹)</label>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Approx. Budget Per Person ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                             <div class="relative">
                                 <input type="number" name="budget" value="{{ old('budget') }}"
                                        class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm"
                                        placeholder="e.g. 45000">
-                                <span class="absolute left-3.5 top-3.5 text-slate-400 font-bold text-sm">₹</span>
+                                <span class="absolute left-3.5 top-3.5 text-slate-400 font-bold text-sm">{{ \App\Support\CountryProfile::currencySymbol() }}</span>
                             </div>
                         </div>
 
@@ -254,7 +254,7 @@
                 <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200">
                     <h3 class="font-bold text-slate-900 text-base mb-4 flex items-center gap-2">
                         <i data-lucide="gem" class="w-4 h-4 text-amber-500"></i>
-                        The thrumble.traveller Custom Experience
+                        The {{ config('branding.name') }} Custom Experience
                     </h3>
 
                     <div class="space-y-3">

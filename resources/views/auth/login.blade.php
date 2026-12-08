@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sign In - thrumble.traveller CRM & Travel Marketplace')
+@section('title', 'Sign In - ' . config('branding.name') . ' CRM & Travel Marketplace')
 
 @section('content')
 <div class="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50">
@@ -78,19 +78,19 @@
         <div class="mt-6 pt-6 border-t border-slate-100">
             <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider text-center mb-3">Quick Demo Logins</p>
             <div class="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onclick="fillDemo('admin@thrumbletraveller.com', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
+                <button type="button" onclick="fillDemo('{{ \App\Support\CountryProfile::demoEmail('admin') }}', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
                     <span class="block font-bold">👑 Super Admin</span>
                     <span class="text-[10px] text-slate-500">Full ERP/CRM Access</span>
                 </button>
-                <button type="button" onclick="fillDemo('agent@shreetravels.com', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
+                <button type="button" onclick="fillDemo('{{ \App\Support\CountryProfile::demoEmail('agent') }}', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
                     <span class="block font-bold">🏢 B2B Agent</span>
                     <span class="text-[10px] text-slate-500">B2B Portal & Rates</span>
                 </button>
-                <button type="button" onclick="fillDemo('sales@thrumbletraveller.com', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
+                <button type="button" onclick="fillDemo('{{ \App\Support\CountryProfile::demoEmail('sales') }}', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
                     <span class="block font-bold">💼 Sales Ops</span>
                     <span class="text-[10px] text-slate-500">Leads & Follow-ups</span>
                 </button>
-                <button type="button" onclick="fillDemo('rahul.sharma@gmail.com', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
+                <button type="button" onclick="fillDemo('{{ \App\Support\CountryProfile::demoEmail('customer') }}', 'password')" class="p-2 bg-slate-100 hover:bg-amber-50 hover:text-amber-700 text-slate-700 rounded-lg text-left transition font-medium border border-slate-200">
                     <span class="block font-bold">👤 Customer</span>
                     <span class="text-[10px] text-slate-500">Self-Service Hub</span>
                 </button>

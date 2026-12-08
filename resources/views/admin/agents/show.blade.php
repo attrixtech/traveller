@@ -34,14 +34,14 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Wallet Balance</span>
-            <div class="text-xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($agent->wallet_balance, 2) }}</div>
+            <div class="text-xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->wallet_balance, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Available for instant debits</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Approved Credit Line</span>
-            <div class="text-xl font-extrabold text-slate-900 mt-1">₹{{ number_format($agent->credit_limit, 2) }}</div>
-            <p class="text-[10px] text-slate-400 mt-0.5">Used: ₹{{ number_format($agent->used_credit, 2) }}</p>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->credit_limit, 2) }}</div>
+            <p class="text-[10px] text-slate-400 mt-0.5">Used: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->used_credit, 2) }}</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
@@ -52,7 +52,7 @@
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Commissions Paid</span>
-            <div class="text-xl font-extrabold text-purple-700 mt-1">₹{{ number_format($agent->commissions->sum('commission_amount'), 2) }}</div>
+            <div class="text-xl font-extrabold text-purple-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->commissions->sum('commission_amount'), 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">{{ $agent->commission_rate }}% Contract</p>
         </div>
     </div>
@@ -78,7 +78,7 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Approved Credit Limit (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Approved Credit Limit ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="credit_limit" value="{{ old('credit_limit', $agent->credit_limit) }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold">
                     </div>
 
@@ -128,7 +128,7 @@
                                         </a>
                                     </td>
                                     <td class="py-3.5 px-6 font-semibold text-slate-800">{{ $bk->package ? $bk->package->title : 'Custom Package' }}</td>
-                                    <td class="py-3.5 px-6 font-bold text-slate-900">₹{{ number_format($bk->total_amount, 2) }}</td>
+                                    <td class="py-3.5 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}</td>
                                     <td class="py-3.5 px-6">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                             {{ ucfirst($bk->payment_status) }}
@@ -163,8 +163,8 @@
                     @forelse($agent->commissions as $comm)
                         <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
                             <div>
-                                <p class="font-bold text-slate-900">+ ₹{{ number_format($comm->commission_amount, 2) }} ({{ $comm->commission_percent }}%)</p>
-                                <p class="text-[10px] text-slate-400">Booking Ref #{{ $comm->booking?->booking_number }} &bull; Base: ₹{{ number_format($comm->booking_amount, 2) }}</p>
+                                <p class="font-bold text-slate-900">+ {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($comm->commission_amount, 2) }} ({{ $comm->commission_percent }}%)</p>
+                                <p class="text-[10px] text-slate-400">Booking Ref #{{ $comm->booking?->booking_number }} &bull; Base: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($comm->booking_amount, 2) }}</p>
                             </div>
                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
                                 {{ ucfirst($comm->status) }}

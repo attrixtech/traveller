@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $destination->seo_title ?: $destination->name . ' Tour Packages | thrumble.traveller')
+@section('title', $destination->seo_title ?: $destination->name . ' Tour Packages | ' . config('branding.name'))
 @section('meta_description', $destination->meta_description ?: $destination->description)
 
 @section('content')
@@ -89,7 +89,7 @@
                                 <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
                                     <div>
                                         <span class="text-[10px] text-slate-400 block uppercase font-bold">Price Per Adult</span>
-                                        <span class="text-lg font-extrabold text-slate-900">₹{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
+                                        <span class="text-lg font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
                                     </div>
                                     <a href="{{ route('packages.show', $pkg->slug) }}" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition shadow-xs">
                                         View Tour Itinerary &rarr;

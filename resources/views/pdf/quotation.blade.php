@@ -19,16 +19,25 @@
 </head>
 <body>
 
+@php
+    $currencySym = \App\Models\Setting::get('currency_symbol') ?: \App\Support\CountryProfile::currencySymbol();
+    $currencyCode = \App\Models\Setting::get('default_currency') ?: \App\Support\CountryProfile::currencyCode();
+    $companyName = \App\Models\Setting::get('company_name') ?: config('branding.name');
+    $companyAddress = \App\Models\Setting::get('company_address') ?: \App\Support\CountryProfile::fullAddress();
+    $companyPhone = \App\Models\Setting::get('company_phone') ?: \App\Support\CountryProfile::phone();
+    $companyEmail = \App\Models\Setting::get('company_email') ?: \App\Support\CountryProfile::brandEmail('quotes');
+    $taxLabel = \App\Support\CountryProfile::taxLabel();
+@endphp
     <table class="header-table">
         <tr>
             <td>
-                <div class="logo-title">thrumble.<span style="color:#0d9488;">traveller</span></div>
+                <div class="logo-title">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span style="color:#0d9488;">{{ config('branding.suffix') }}</span>@else{{ $companyName }}@endif</div>
                 <div class="logo-subtitle">Tailored Holiday Proposal & Price Quotation</div>
             </td>
             <td class="company-info">
-                <strong>thrumble.traveller</strong><br>
-                Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
-                Direct: +91 11 4567 8900 | quotes@thrumbletraveller.com
+                <strong>{{ $companyName }}</strong><br>
+                {{ $companyAddress }}<br>
+                Direct: {{ $companyPhone }} | {{ $companyEmail }}
             </td>
         </tr>
     </table>
@@ -91,22 +100,22 @@
         <table style="width: 100%;">
             <tr>
                 <td style="font-size: 11px;">Package Base Price:</td>
-                <td style="text-align: right; font-size: 11px;">₹{{ number_format($quotation->subtotal, 2) }}</td>
+                <td style="text-align: right; font-size: 11px;">{{ $currencySym }}{{ number_format($quotation->subtotal, 2) }}</td>
             </tr>
             @if($quotation->discount_amount > 0)
             <tr>
                 <td style="font-size: 11px; color:#e11d48;">Special Promotional Discount:</td>
-                <td style="text-align: right; font-size: 11px; color:#e11d48;">-₹{{ number_format($quotation->discount_amount, 2) }}</td>
+                <td style="text-align: right; font-size: 11px; color:#e11d48;">-{{ $currencySym }}{{ number_format($quotation->discount_amount, 2) }}</td>
             </tr>
             @endif
             <tr>
-                <td style="font-size: 11px;">GST ({{ $quotation->tax_rate }}%):</td>
-                <td style="text-align: right; font-size: 11px;">₹{{ number_format($quotation->tax_amount, 2) }}</td>
+                <td style="font-size: 11px;">{{ $taxLabel }} ({{ $quotation->tax_rate }}%):</td>
+                <td style="text-align: right; font-size: 11px;">{{ $currencySym }}{{ number_format($quotation->tax_amount, 2) }}</td>
             </tr>
             <tr>
-                <td style="font-size: 14px; font-weight: bold; border-top: 1px solid #0d9488; padding-top: 6px;">Total Quotation Price (INR):</td>
+                <td style="font-size: 14px; font-weight: bold; border-top: 1px solid #0d9488; padding-top: 6px;">Total Quotation Price ({{ $currencyCode }}):</td>
                 <td style="text-align: right; font-size: 14px; font-weight: bold; border-top: 1px solid #0d9488; padding-top: 6px; color: #0d9488;">
-                    ₹{{ number_format($quotation->total_amount, 2) }}
+                    {{ $currencySym }}{{ number_format($quotation->total_amount, 2) }}
                 </td>
             </tr>
         </table>
@@ -114,6 +123,9 @@
 
     <div style="font-size: 9px; color: #64748b; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
         To accept this quotation and confirm your booking with a 25% advance, please contact your travel specialist or reply via email. Prices and room allocations remain subject to availability upon actual confirmation.
+        @if(config('branding.powered_by'))
+            <p style="text-align: center; margin-top: 12px; color: #94a3b8;">{{ config('branding.powered_by') }}</p>
+        @endif
     </div>
 
 </body>

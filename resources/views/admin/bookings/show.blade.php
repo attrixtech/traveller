@@ -47,20 +47,20 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Invoice Value</span>
-            <div class="text-xl font-extrabold text-slate-900 mt-1">₹{{ number_format($booking->total_amount, 2) }}</div>
-            <p class="text-[10px] text-slate-400 mt-0.5">Base: ₹{{ number_format($booking->selling_amount, 2) }} + GST</p>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->total_amount, 2) }}</div>
+            <p class="text-[10px] text-slate-400 mt-0.5">Base: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->selling_amount, 2) }} + GST</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Paid to Date</span>
-            <div class="text-xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($booking->paid_amount, 2) }}</div>
+            <div class="text-xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->paid_amount, 2) }}</div>
             <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">{{ ucfirst($booking->payment_status) }}</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Balance Outstanding</span>
             <div class="text-xl font-extrabold {{ $booking->balance_amount > 0 ? 'text-rose-600' : 'text-slate-900' }} mt-1">
-                ₹{{ number_format($booking->balance_amount, 2) }}
+                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->balance_amount, 2) }}
             </div>
             <p class="text-[10px] text-slate-400 mt-0.5">Due from guest/agent</p>
         </div>
@@ -141,7 +141,7 @@
                     @forelse($booking->invoices as $inv)
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
                             <div>
-                                <p class="font-bold text-slate-900">{{ $inv->invoice_number }} &bull; ₹{{ number_format($inv->total_amount, 2) }}</p>
+                                <p class="font-bold text-slate-900">{{ $inv->invoice_number }} &bull; {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->total_amount, 2) }}</p>
                                 <p class="text-[10px] text-slate-400">Date: {{ \Carbon\Carbon::parse($inv->invoice_date)->format('M d, Y') }} &bull; GST SAC 9985</p>
                             </div>
                             <a href="{{ route('admin.accounts.invoice.pdf', $inv->id) }}" class="px-3 py-1.5 bg-slate-900 hover:bg-black text-white rounded-lg font-bold flex items-center gap-1">
@@ -167,10 +167,10 @@
                     <form action="{{ route('admin.bookings.payment.collect', $booking->id) }}" method="POST" class="space-y-3">
                         @csrf
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Amount to Collect (₹) *</label>
+                            <label class="block font-semibold text-slate-700 mb-1">Amount to Collect ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                             <input type="number" step="0.01" name="amount" max="{{ $booking->balance_amount }}" required value="{{ $booking->balance_amount }}"
                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-xs font-bold">
-                            <span class="text-[10px] text-slate-400">Max collectable: ₹{{ number_format($booking->balance_amount, 2) }}</span>
+                            <span class="text-[10px] text-slate-400">Max collectable: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($booking->balance_amount, 2) }}</span>
                         </div>
 
                         <div>
@@ -223,7 +223,7 @@
                     @forelse($booking->payments as $pay)
                         <div class="p-2.5 bg-slate-50 rounded-xl flex items-center justify-between text-xs">
                             <div>
-                                <p class="font-bold text-slate-900">₹{{ number_format($pay->amount, 2) }}</p>
+                                <p class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pay->amount, 2) }}</p>
                                 <p class="text-[10px] text-slate-400">{{ $pay->payment_number }} &bull; {{ $pay->payment_method }}</p>
                             </div>
                             <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">

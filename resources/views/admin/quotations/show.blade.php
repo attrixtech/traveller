@@ -46,19 +46,19 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Client Quote</span>
-            <div class="text-xl font-extrabold text-slate-900 mt-1">₹{{ number_format($quotation->total_amount, 2) }}</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->total_amount, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Includes {{ $quotation->tax_rate }}% GST</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimated Supplier Cost</span>
-            <div class="text-xl font-extrabold text-slate-700 mt-1">₹{{ number_format($quotation->supplier_cost, 2) }}</div>
+            <div class="text-xl font-extrabold text-slate-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->supplier_cost, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Hotels, transport & tickets</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Gross Margin Profit</span>
-            <div class="text-xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($quotation->profit_margin, 2) }}</div>
+            <div class="text-xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quotation->profit_margin, 2) }}</div>
             <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">
                 {{ $quotation->subtotal > 0 ? round(($quotation->profit_margin / $quotation->subtotal) * 100, 1) : 0 }}% Margin
             </p>
@@ -88,9 +88,9 @@
 
             <div class="sm:text-right">
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Prepared By</p>
-                <h3 class="font-bold text-slate-900 text-base mt-0.5">{{ $quotation->creator?->name ?? 'thrumble.traveller Sales Desk' }}</h3>
-                <p class="text-slate-500 mt-0.5">thrumble.traveller Tourism & DMC India</p>
-                <p class="text-slate-400">GST SAC 9985 Tour Operator</p>
+                <h3 class="font-bold text-slate-900 text-base mt-0.5">{{ $quotation->creator?->name ?? (config('branding.name') . ' Sales Desk') }}</h3>
+                <p class="text-slate-500 mt-0.5">{{ config('branding.name') }}</p>
+                <p class="text-slate-400">{{ \App\Support\CountryProfile::taxLabel() }} Registered Tour Operator</p>
             </div>
         </div>
 

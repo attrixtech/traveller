@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'thrumble.traveller | Discover Incredible India & World Holiday Packages')
+@section('title', config('branding.name') . ' | Discover Incredible India & World Holiday Packages')
 
 @section('content')
 
@@ -58,9 +58,9 @@
                     </label>
                     <select name="budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-semibold focus:outline-hidden focus:border-teal-500">
                         <option value="">Any Budget</option>
-                        <option value="25000">Under ₹25,000</option>
-                        <option value="50000">Under ₹50,000</option>
-                        <option value="100000">Under ₹1,00,000</option>
+                        <option value="25000">Under {{ \App\Support\CountryProfile::currencySymbol() }}25,000</option>
+                        <option value="50000">Under {{ \App\Support\CountryProfile::currencySymbol() }}50,000</option>
+                        <option value="100000">Under {{ \App\Support\CountryProfile::currencySymbol() }}1,00,000</option>
                     </select>
                 </div>
 
@@ -158,9 +158,9 @@
                             <div>
                                 <span class="text-[10px] text-slate-400 uppercase tracking-wider block font-semibold">Starting From</span>
                                 <div class="flex items-baseline gap-1.5">
-                                    <span class="text-lg font-extrabold text-slate-900">₹{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
+                                    <span class="text-lg font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
                                     @if($pkg->discount_price)
-                                        <span class="text-xs text-slate-400 line-through">₹{{ number_format($pkg->starting_price) }}</span>
+                                        <span class="text-xs text-slate-400 line-through">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->starting_price) }}</span>
                                     @endif
                                 </div>
                             </div>

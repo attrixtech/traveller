@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'My Saved Wishlist | thrumble.traveller')
+@section('title', 'My Saved Wishlist | ' . config('branding.name'))
 
 @section('customer_content')
 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -30,7 +30,7 @@
                         <h3 class="font-bold text-slate-900 text-sm mt-1 line-clamp-2">{{ $wish->package->title }}</h3>
                         <div class="mt-3 flex items-baseline gap-2">
                             <span class="text-xs text-slate-400">Starting from</span>
-                            <span class="text-base font-extrabold text-slate-900">₹{{ number_format($wish->package->sale_price ?? $wish->package->price, 2) }}</span>
+                            <span class="text-base font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($wish->package->sale_price ?? $wish->package->price, 2) }}</span>
                         </div>
                     </div>
                 </div>

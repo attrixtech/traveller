@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'B2B Wholesale Tour Tariffs | thrumble.traveller')
+@section('title', 'B2B Wholesale Tour Tariffs | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -44,15 +44,15 @@
                         <div class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-1.5 text-xs">
                             <div class="flex justify-between text-slate-500">
                                 <span>Published MRP:</span>
-                                <span class="line-through">₹{{ number_format($retailPrice, 2) }}</span>
+                                <span class="line-through">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($retailPrice, 2) }}</span>
                             </div>
                             <div class="flex justify-between font-bold text-teal-700">
                                 <span>Your Commission ({{ $agent->commission_rate }}%):</span>
-                                <span>+ ₹{{ number_format($commAmount, 2) }}</span>
+                                <span>+ {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($commAmount, 2) }}</span>
                             </div>
                             <div class="pt-1.5 border-t border-slate-200 flex justify-between font-extrabold text-slate-900 text-sm">
                                 <span>Effective Net Cost:</span>
-                                <span class="text-emerald-700">₹{{ number_format($netRate, 2) }}</span>
+                                <span class="text-emerald-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($netRate, 2) }}</span>
                             </div>
                         </div>
                     </div>

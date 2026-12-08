@@ -60,7 +60,7 @@
                 </div>
                 <div class="flex justify-between py-1.5">
                     <span class="text-slate-500">Service Fee:</span>
-                    <span class="font-bold text-emerald-700">{{ $application->fee ? '₹' . number_format($application->fee, 2) : 'Pending' }}</span>
+                    <span class="font-bold text-emerald-700">{{ $application->fee ? \App\Support\CountryProfile::currencySymbol() . number_format($application->fee, 2) : 'Pending' }}</span>
                 </div>
 
                 @if($application->remarks)
@@ -116,7 +116,7 @@
                         </div>
 
                         <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Facilitation Fee (₹)</label>
+                            <label class="block font-semibold text-slate-700 mb-1">Facilitation Fee ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                             <input type="number" step="0.01" name="fee" value="{{ old('fee', $application->fee) }}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" placeholder="e.g. 2500">
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tour Packages & Holiday Deals | thrumble.traveller')
+@section('title', 'Tour Packages & Holiday Deals | ' . config('branding.name'))
 
 @section('content')
 <!-- Header -->
@@ -75,9 +75,9 @@
                     <label class="block font-bold text-slate-700 mb-1.5 uppercase tracking-wider text-[10px]">Maximum Budget (per adult)</label>
                     <select name="budget" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-hidden focus:border-teal-500">
                         <option value="">Any Price</option>
-                        <option value="25000" {{ request('budget') == '25000' ? 'selected' : '' }}>Under ₹25,000</option>
-                        <option value="50000" {{ request('budget') == '50000' ? 'selected' : '' }}>Under ₹50,000</option>
-                        <option value="100000" {{ request('budget') == '100000' ? 'selected' : '' }}>Under ₹1,00,000</option>
+                        <option value="25000" {{ request('budget') == '25000' ? 'selected' : '' }}>Under {{ \App\Support\CountryProfile::currencySymbol() }}25,000</option>
+                        <option value="50000" {{ request('budget') == '50000' ? 'selected' : '' }}>Under {{ \App\Support\CountryProfile::currencySymbol() }}50,000</option>
+                        <option value="100000" {{ request('budget') == '100000' ? 'selected' : '' }}>Under {{ \App\Support\CountryProfile::currencySymbol() }}1,00,000</option>
                     </select>
                 </div>
 
@@ -141,7 +141,7 @@
                             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
                                 <div>
                                     <span class="text-[9px] text-slate-400 block uppercase font-bold">Starting From</span>
-                                    <span class="text-base font-extrabold text-slate-900">₹{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
+                                    <span class="text-base font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pkg->discount_price ?: $pkg->adult_price) }}</span>
                                 </div>
                                 <a href="{{ route('packages.show', $pkg->slug) }}" class="bg-slate-900 hover:bg-teal-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition shadow-xs">
                                     View Tour

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Holiday Quotations & Proposals | thrumble.traveller')
+@section('title', 'Holiday Quotations & Proposals | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -54,7 +54,7 @@
                         <th class="py-3.5 px-6">Quote Number</th>
                         <th class="py-3.5 px-6">Prospect / Guest</th>
                         <th class="py-3.5 px-6">Tour Title & Destination</th>
-                        <th class="py-3.5 px-6">Total (INR)</th>
+                        <th class="py-3.5 px-6">Total ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                         <th class="py-3.5 px-6">Profit Margin</th>
                         <th class="py-3.5 px-6">Valid Until</th>
                         <th class="py-3.5 px-6">Status</th>
@@ -78,10 +78,10 @@
                                 <span class="text-[11px] text-slate-400">{{ $quot->destination }} &bull; {{ $quot->adults }} Adults</span>
                             </td>
                             <td class="py-4 px-6 font-bold text-slate-900">
-                                ₹{{ number_format($quot->total_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quot->total_amount, 2) }}
                             </td>
                             <td class="py-4 px-6 font-bold text-emerald-700">
-                                ₹{{ number_format($quot->profit_margin, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quot->profit_margin, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 {{ $quot->valid_until ? \Carbon\Carbon::parse($quot->valid_until)->format('M d, Y') : 'Open' }}

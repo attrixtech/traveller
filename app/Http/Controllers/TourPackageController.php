@@ -283,7 +283,7 @@ class TourPackageController extends Controller
             'valid' => true,
             'discount' => $discount,
             'description' => $coupon->description,
-            'message' => "Coupon '{$code}' applied successfully! You save ₹".number_format($discount, 2),
+            'message' => "Coupon '{$code}' applied successfully! You save ".\App\Support\CountryProfile::formatMoney($discount),
         ]);
     }
 

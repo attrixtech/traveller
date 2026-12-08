@@ -92,7 +92,7 @@
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Budget:</span>
-                    <span class="font-bold text-emerald-700">{{ $lead->budget ? '₹' . number_format($lead->budget) : 'Open Budget' }}</span>
+                    <span class="font-bold text-emerald-700">{{ $lead->budget ? \App\Support\CountryProfile::currencySymbol() . number_format($lead->budget) : 'Open Budget' }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">Travel Start:</span>
@@ -199,7 +199,7 @@
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
                             <div>
                                 <p class="font-bold text-slate-900">#{{ $quot->quotation_number }}</p>
-                                <p class="text-[11px] text-slate-500">₹{{ number_format($quot->total_amount, 2) }} &bull; {{ $quot->status }}</p>
+                                <p class="text-[11px] text-slate-500">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($quot->total_amount, 2) }} &bull; {{ $quot->status }}</p>
                             </div>
                             <a href="{{ route('admin.quotations.show', $quot->id) }}" class="text-teal-600 hover:text-teal-800 font-bold">
                                 View &rarr;

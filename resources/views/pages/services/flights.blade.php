@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Flight Ticketing & Corporate Airfares - thrumble.traveller')
+@section('title', 'Flight Ticketing & Corporate Airfares - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->
@@ -280,7 +280,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹3,899</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}3,899</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Special Fare</span>
                             </div>
                         </div>
@@ -296,7 +296,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹4,499</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}4,499</div>
                                 <span class="text-[10px] text-sky-600 font-semibold">Corporate Rate</span>
                             </div>
                         </div>
@@ -312,7 +312,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹2,499</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}2,499</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Hot Seller</span>
                             </div>
                         </div>
@@ -328,7 +328,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹14,999</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}14,999</div>
                                 <span class="text-[10px] text-purple-600 font-semibold">30kg Baggage</span>
                             </div>
                         </div>
@@ -344,7 +344,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹15,899</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}15,899</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Top Leisure</span>
                             </div>
                         </div>

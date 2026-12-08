@@ -103,7 +103,7 @@
                             </td>
                             <td class="py-4 px-6">
                                 <p class="text-slate-700">{{ $lead->adults }} Pax</p>
-                                <p class="text-[11px] font-bold text-emerald-700">{{ $lead->budget ? '₹' . number_format($lead->budget) : 'Flexible' }}</p>
+                                <p class="text-[11px] font-bold text-emerald-700">{{ $lead->budget ? \App\Support\CountryProfile::currencySymbol() . number_format($lead->budget) : 'Flexible' }}</p>
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700">

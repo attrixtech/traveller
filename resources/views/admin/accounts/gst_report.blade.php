@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Indian GST & TCS Compliance Report | thrumble.traveller')
+@section('title', 'Indian GST & TCS Compliance Report | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -20,31 +20,31 @@
     <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Taxable Value</span>
-            <div class="text-xl font-extrabold text-slate-900 mt-1">₹{{ number_format($taxableTotal, 2) }}</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($taxableTotal, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">SAC 9985 Base</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">CGST (2.5%)</span>
-            <div class="text-xl font-extrabold text-blue-700 mt-1">₹{{ number_format($cgstTotal, 2) }}</div>
+            <div class="text-xl font-extrabold text-blue-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($cgstTotal, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Central Tax Portion</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">SGST (2.5%)</span>
-            <div class="text-xl font-extrabold text-indigo-700 mt-1">₹{{ number_format($sgstTotal, 2) }}</div>
+            <div class="text-xl font-extrabold text-indigo-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($sgstTotal, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">State Tax Portion</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">IGST (5%)</span>
-            <div class="text-xl font-extrabold text-purple-700 mt-1">₹{{ number_format($igstTotal, 2) }}</div>
+            <div class="text-xl font-extrabold text-purple-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($igstTotal, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Inter-State Supply</p>
         </div>
 
         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total GST Liability</span>
-            <div class="text-xl font-extrabold text-emerald-700 mt-1">₹{{ number_format($cgstTotal + $sgstTotal + $igstTotal, 2) }}</div>
+            <div class="text-xl font-extrabold text-emerald-700 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($cgstTotal + $sgstTotal + $igstTotal, 2) }}</div>
             <p class="text-[10px] text-slate-400 mt-0.5">Gross Tax Payable</p>
         </div>
     </div>
@@ -63,7 +63,7 @@
                         <th class="py-3 px-6">Date</th>
                         <th class="py-3 px-6">Client / Recipient</th>
                         <th class="py-3 px-6">Place of Supply</th>
-                        <th class="py-3 px-6">Taxable (INR)</th>
+                        <th class="py-3 px-6">Taxable ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                         <th class="py-3 px-6">CGST (2.5%)</th>
                         <th class="py-3 px-6">SGST (2.5%)</th>
                         <th class="py-3 px-6">Total Tax</th>
@@ -81,11 +81,11 @@
                             <td class="py-3.5 px-6">{{ \Carbon\Carbon::parse($inv->invoice_date)->format('M d, Y') }}</td>
                             <td class="py-3.5 px-6 font-semibold text-slate-800">{{ $inv->customer?->name }}</td>
                             <td class="py-3.5 px-6">{{ $inv->customer?->state ?? 'Delhi (07)' }}</td>
-                            <td class="py-3.5 px-6 font-semibold text-slate-800">₹{{ number_format($inv->subtotal, 2) }}</td>
-                            <td class="py-3.5 px-6">₹{{ number_format($inv->cgst_amount, 2) }}</td>
-                            <td class="py-3.5 px-6">₹{{ number_format($inv->sgst_amount, 2) }}</td>
-                            <td class="py-3.5 px-6 font-bold text-slate-900">₹{{ number_format($inv->tax_amount, 2) }}</td>
-                            <td class="py-3.5 px-6 font-extrabold text-slate-900">₹{{ number_format($inv->total_amount, 2) }}</td>
+                            <td class="py-3.5 px-6 font-semibold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->subtotal, 2) }}</td>
+                            <td class="py-3.5 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->cgst_amount, 2) }}</td>
+                            <td class="py-3.5 px-6">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->sgst_amount, 2) }}</td>
+                            <td class="py-3.5 px-6 font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->tax_amount, 2) }}</td>
+                            <td class="py-3.5 px-6 font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($inv->total_amount, 2) }}</td>
                         </tr>
                     @empty
                         <tr>

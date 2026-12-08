@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Global Visa Assistance for Indian Travellers - thrumble.traveller')
+@section('title', 'Global Visa Assistance for Indian Travellers - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->
@@ -224,7 +224,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹6,899</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}6,899</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">99.8% Pass</span>
                             </div>
                         </div>
@@ -238,7 +238,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹9,499</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}9,499</div>
                                 <span class="text-[10px] text-blue-600 font-semibold">VFS Slot Assist</span>
                             </div>
                         </div>
@@ -252,7 +252,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹2,850</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}2,850</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Instant Approval</span>
                             </div>
                         </div>
@@ -266,7 +266,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹2,499</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}2,499</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Zero Rejections</span>
                             </div>
                         </div>
@@ -280,7 +280,7 @@
                                 </div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-slate-900">₹14,999</div>
+                                <div class="text-sm font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}14,999</div>
                                 <span class="text-[10px] text-purple-600 font-semibold">Mock Interview</span>
                             </div>
                         </div>

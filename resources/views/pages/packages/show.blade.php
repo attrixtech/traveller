@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $package->seo_title ?: $package->title . ' | thrumble.traveller')
+@section('title', $package->seo_title ?: $package->title . ' | ' . config('branding.name'))
 @section('meta_description', $package->meta_description ?: 'Book ' . $package->title . ' with verified hotels, transfers and breakfast.')
 
 @section('content')
@@ -224,14 +224,14 @@
                 <div class="pb-5 border-b border-slate-100">
                     <span class="text-[10px] text-slate-400 uppercase tracking-widest font-bold block mb-1">Guaranteed Best Price</span>
                     <div class="flex items-baseline gap-2">
-                        <span class="text-3xl font-extrabold text-slate-900">₹{{ number_format($package->discount_price ?: $package->adult_price) }}</span>
+                        <span class="text-3xl font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->discount_price ?: $package->adult_price) }}</span>
                         @if($package->discount_price)
-                            <span class="text-xs text-slate-400 line-through">₹{{ number_format($package->starting_price) }}</span>
+                            <span class="text-xs text-slate-400 line-through">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->starting_price) }}</span>
                         @endif
                         <span class="text-[11px] text-slate-500">/ per adult</span>
                     </div>
                     <div class="mt-2 text-[11px] text-emerald-600 font-bold flex items-center gap-1">
-                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> 25% Advance booking enabled (Pay just ₹{{ number_format(($package->discount_price ?: $package->adult_price) * 0.25) }} today)
+                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> 25% Advance booking enabled (Pay just {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format(($package->discount_price ?: $package->adult_price) * 0.25) }} today)
                     </div>
                 </div>
 
@@ -247,7 +247,7 @@
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-slate-400">Child Rate:</span>
-                        <span class="font-bold text-slate-800">₹{{ number_format($package->child_price) }}</span>
+                        <span class="font-bold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->child_price) }}</span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-slate-400">GST:</span>

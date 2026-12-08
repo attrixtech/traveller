@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'Commission Statements | thrumble.traveller')
+@section('title', 'Commission Statements | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -40,13 +40,13 @@
                                 <span class="text-[11px] text-slate-400">{{ $comm->booking?->package?->title }}</span>
                             </td>
                             <td class="py-4 px-6 font-semibold text-slate-800">
-                                ₹{{ number_format($comm->booking_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($comm->booking_amount, 2) }}
                             </td>
                             <td class="py-4 px-6 font-bold text-slate-700">
                                 {{ $comm->commission_percent }}%
                             </td>
                             <td class="py-4 px-6 font-extrabold text-emerald-700">
-                                + ₹{{ number_format($comm->commission_amount, 2) }}
+                                + {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($comm->commission_amount, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold 

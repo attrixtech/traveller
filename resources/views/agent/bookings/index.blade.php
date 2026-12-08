@@ -1,6 +1,6 @@
 @extends('layouts.agent')
 
-@section('title', 'My Client Bookings | thrumble.traveller')
+@section('title', 'My Client Bookings | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -48,7 +48,7 @@
                                 {{ $bk->adults }} Adults {{ $bk->children > 0 ? '+ ' . $bk->children . ' Ch' : '' }}
                             </td>
                             <td class="py-4 px-6 font-bold text-slate-900">
-                                ₹{{ number_format($bk->total_amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($bk->total_amount, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold 

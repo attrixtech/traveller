@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Generate Holiday Itinerary Quotation | thrumble.traveller')
+@section('title', 'Generate Holiday Itinerary Quotation | ' . config('branding.name'))
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-6">
@@ -131,12 +131,12 @@
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Selling Subtotal (₹) *</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Selling Subtotal ({{ \App\Support\CountryProfile::currencySymbol() }}) *</label>
                         <input type="number" step="0.01" name="subtotal" required value="{{ old('subtotal', 50000) }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold">
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Discount Amount (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Discount Amount ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="discount_amount" value="{{ old('discount_amount', 0) }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
                     </div>
 
@@ -150,7 +150,7 @@
                     </div>
 
                     <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Estimated Supplier Cost (₹)</label>
+                        <label class="block font-semibold text-slate-700 mb-1">Estimated Supplier Cost ({{ \App\Support\CountryProfile::currencySymbol() }})</label>
                         <input type="number" step="0.01" name="supplier_cost" value="{{ old('supplier_cost', 35000) }}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs">
                     </div>
                 </div>

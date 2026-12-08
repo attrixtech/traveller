@@ -12,7 +12,7 @@
                 <span class="text-xs font-bold text-teal-600 uppercase">{{ $package->destination?->name }}</span>
             </div>
             <h1 class="text-xl font-bold font-serif text-slate-900">{{ $package->title }}</h1>
-            <p class="text-xs text-slate-500 mt-0.5">{{ $package->duration_days }} Days / {{ $package->duration_nights }} Nights &bull; Base Adult Price: ₹{{ number_format($package->discount_price ?: $package->adult_price, 2) }}</p>
+            <p class="text-xs text-slate-500 mt-0.5">{{ $package->duration_days }} Days / {{ $package->duration_nights }} Nights &bull; Base Adult Price: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->discount_price ?: $package->adult_price, 2) }}</p>
         </div>
         <div class="text-right">
             <span class="text-[11px] text-slate-400 block">Your Commission</span>
@@ -99,7 +99,7 @@
                             <input type="radio" name="payment_choice" value="wallet" checked class="text-teal-600 focus:ring-teal-500">
                         </div>
                         <p class="text-[11px] text-slate-500">Instant deduction from your account balance.</p>
-                        <p class="text-xs font-bold text-emerald-600 mt-2">Balance: ₹{{ number_format($agent->wallet_balance, 2) }}</p>
+                        <p class="text-xs font-bold text-emerald-600 mt-2">Balance: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->wallet_balance, 2) }}</p>
                     </label>
 
                     <!-- Agency Credit Line -->
@@ -109,7 +109,7 @@
                             <input type="radio" name="payment_choice" value="credit" class="text-teal-600 focus:ring-teal-500">
                         </div>
                         <p class="text-[11px] text-slate-500">Bill against monthly credit line facility.</p>
-                        <p class="text-xs font-bold text-amber-600 mt-2">Available: ₹{{ number_format($availableCredit, 2) }}</p>
+                        <p class="text-xs font-bold text-amber-600 mt-2">Available: {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($availableCredit, 2) }}</p>
                     </label>
 
                     <!-- Pay Later -->
@@ -131,20 +131,20 @@
             @endphp
             <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2 text-xs">
                 <div class="flex justify-between text-slate-600">
-                    <span>Adult Base (<span id="dispAdults">1</span> &times; ₹{{ number_format($baseAdult, 2) }}):</span>
-                    <span class="font-semibold text-slate-800" id="dispAdultTotal">₹{{ number_format($baseAdult, 2) }}</span>
+                    <span>Adult Base (<span id="dispAdults">1</span> &times; {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($baseAdult, 2) }}):</span>
+                    <span class="font-semibold text-slate-800" id="dispAdultTotal">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($baseAdult, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
                     <span>GST (SAC 9985 - 5%):</span>
-                    <span class="font-semibold text-slate-800" id="dispTax">₹{{ number_format($baseAdult * 0.05, 2) }}</span>
+                    <span class="font-semibold text-slate-800" id="dispTax">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($baseAdult * 0.05, 2) }}</span>
                 </div>
                 <div class="flex justify-between font-bold text-teal-700">
                     <span>Agency Commission ({{ $agent->commission_rate }}% Credited Instantly):</span>
-                    <span id="dispComm">+ ₹{{ number_format(($baseAdult * (float) $agent->commission_rate) / 100, 2) }}</span>
+                    <span id="dispComm">+ {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format(($baseAdult * (float) $agent->commission_rate) / 100, 2) }}</span>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex justify-between font-extrabold text-sm text-slate-900">
                     <span>Total Client Gross Amount:</span>
-                    <span class="text-teal-700 text-base" id="dispGross">₹{{ number_format($baseAdult * 1.05, 2) }}</span>
+                    <span class="text-teal-700 text-base" id="dispGross">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($baseAdult * 1.05, 2) }}</span>
                 </div>
             </div>
 
@@ -170,10 +170,12 @@
         const comm = (selling * commRate) / 100;
 
         document.getElementById('dispAdults').innerText = adults;
-        document.getElementById('dispAdultTotal').innerText = '₹' + selling.toLocaleString('en-IN', {minimumFractionDigits: 2});
-        document.getElementById('dispTax').innerText = '₹' + tax.toLocaleString('en-IN', {minimumFractionDigits: 2});
-        document.getElementById('dispComm').innerText = '+ ₹' + comm.toLocaleString('en-IN', {minimumFractionDigits: 2});
-        document.getElementById('dispGross').innerText = '₹' + total.toLocaleString('en-IN', {minimumFractionDigits: 2});
+        const currSym = @js(\App\Support\CountryProfile::currencySymbol());
+        const currLocale = @js(str_replace('_', '-', \App\Support\CountryProfile::currencyLocale()));
+        document.getElementById('dispAdultTotal').innerText = currSym + selling.toLocaleString(currLocale, {minimumFractionDigits: 2});
+        document.getElementById('dispTax').innerText = currSym + tax.toLocaleString(currLocale, {minimumFractionDigits: 2});
+        document.getElementById('dispComm').innerText = '+ ' + currSym + comm.toLocaleString(currLocale, {minimumFractionDigits: 2});
+        document.getElementById('dispGross').innerText = currSym + total.toLocaleString(currLocale, {minimumFractionDigits: 2});
     }
 
     document.getElementById('adultCount').addEventListener('change', recalculate);

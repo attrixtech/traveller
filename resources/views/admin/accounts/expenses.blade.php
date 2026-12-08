@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Company Expenses & Disbursements | thrumble.traveller')
+@section('title', 'Company Expenses & Disbursements | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -17,7 +17,7 @@
     <!-- Total Expenses Card -->
     <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs max-w-sm">
         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Settled Expenses</span>
-        <div class="text-2xl font-extrabold text-slate-900 mt-1">₹{{ number_format($totalExpenses, 2) }}</div>
+        <div class="text-2xl font-extrabold text-slate-900 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalExpenses, 2) }}</div>
         <p class="text-[11px] text-slate-400 mt-1">Cumulative operational disbursements</p>
     </div>
 
@@ -33,7 +33,7 @@
                         <th class="py-3.5 px-6">Disbursement Date</th>
                         <th class="py-3.5 px-6">Payment Mode</th>
                         <th class="py-3.5 px-6">Branch Office</th>
-                        <th class="py-3.5 px-6">Amount (INR)</th>
+                        <th class="py-3.5 px-6">Amount ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                         <th class="py-3.5 px-6">Status</th>
                     </tr>
                 </thead>
@@ -49,7 +49,7 @@
                             <td class="py-4 px-6">{{ \Carbon\Carbon::parse($exp->expense_date)->format('M d, Y') }}</td>
                             <td class="py-4 px-6 uppercase text-[10px] font-bold text-slate-500">{{ str_replace('_', ' ', $exp->payment_method) }}</td>
                             <td class="py-4 px-6">{{ $exp->branch?->name ?? 'Headquarters' }}</td>
-                            <td class="py-4 px-6 font-extrabold text-slate-900">₹{{ number_format($exp->amount, 2) }}</td>
+                            <td class="py-4 px-6 font-extrabold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($exp->amount, 2) }}</td>
                             <td class="py-4 px-6">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">
                                     {{ $exp->status }}

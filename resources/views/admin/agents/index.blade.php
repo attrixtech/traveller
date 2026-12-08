@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'B2B Travel Agent Network | thrumble.traveller')
+@section('title', 'B2B Travel Agent Network | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -77,10 +77,10 @@
                                 {{ $agent->city ?? 'N/A' }}{{ $agent->state ? ', ' . $agent->state : '' }}
                             </td>
                             <td class="py-4 px-6 font-bold text-emerald-600">
-                                ₹{{ number_format($agent->wallet_balance, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->wallet_balance, 2) }}
                             </td>
                             <td class="py-4 px-6 font-bold text-slate-900">
-                                ₹{{ number_format($agent->credit_limit, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($agent->credit_limit, 2) }}
                             </td>
                             <td class="py-4 px-6 font-extrabold text-teal-700">
                                 {{ $agent->commission_rate }}%

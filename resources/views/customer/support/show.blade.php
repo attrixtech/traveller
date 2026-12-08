@@ -1,6 +1,6 @@
 @extends('layouts.customer')
 
-@section('title', 'Ticket #' . $ticket->ticket_number . ' | thrumble.traveller')
+@section('title', 'Ticket #' . $ticket->ticket_number . ' | ' . config('branding.name'))
 
 @section('customer_content')
 <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">

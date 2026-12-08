@@ -23,17 +23,25 @@
 </head>
 <body>
 
+@php
+    $companyName = \App\Models\Setting::get('company_name') ?: config('branding.name');
+    $companyAddress = \App\Models\Setting::get('company_address') ?: \App\Support\CountryProfile::fullAddress();
+    $companyPhone = \App\Models\Setting::get('company_phone') ?: \App\Support\CountryProfile::phone();
+    $companyEmail = \App\Models\Setting::get('company_email') ?: \App\Support\CountryProfile::brandEmail('support');
+    $companyTaxId = \App\Models\Setting::get('company_gstin') ?: \App\Support\CountryProfile::taxId();
+    $taxIdLabel = \App\Support\CountryProfile::taxIdLabel();
+@endphp
     <table class="header-table">
         <tr>
             <td>
-                <div class="logo-title">thrumble.<span style="color:#0d9488;">traveller</span></div>
+                <div class="logo-title">@if(config('branding.prefix') || config('branding.suffix')){{ config('branding.prefix') }}<span style="color:#0d9488;">{{ config('branding.suffix') }}</span>@else{{ $companyName }}@endif</div>
                 <div class="logo-subtitle">Official Confirmed Travel Service Voucher</div>
             </td>
             <td class="company-info">
-                <strong>thrumble.traveller</strong><br>
-                Plot 45, Barakhamba Road, Connaught Place, New Delhi - 110001<br>
-                24x7 Helpline: +91 11 4567 8900 | support@thrumbletraveller.com<br>
-                GSTIN: 07AAACB1234F1Z9
+                <strong>{{ $companyName }}</strong><br>
+                {{ $companyAddress }}<br>
+                24x7 Helpline: {{ $companyPhone }} | {{ $companyEmail }}<br>
+                @if($companyTaxId){{ $taxIdLabel }}: {{ $companyTaxId }}@endif
             </td>
         </tr>
     </table>
@@ -138,11 +146,14 @@
     <div class="footer-note">
         <strong>Important Instructions:</strong>
         <ol style="margin-top: 4px; padding-left: 15px;">
-            <li>Please present this voucher along with valid government-issued photo identity cards (Passport for international trips / Aadhaar/Voter ID for domestic trips) at hotel check-in and pickup points.</li>
-            <li>For any on-ground changes or emergency assistance during the journey, please call our 24x7 guest coordinator at +91 98100 12345 or +91 11 4567 8900.</li>
+            <li>Please present this voucher along with valid government-issued photo identity cards (Passport for international trips or national ID for domestic trips) at hotel check-in and pickup points.</li>
+            <li>For any on-ground changes or emergency assistance during the journey, please call our 24x7 guest coordinator at {{ $companyPhone }}.</li>
             <li>Early check-in or late check-out is subject to hotel room availability at the property's sole discretion.</li>
         </ol>
-        <p style="text-align: center; margin-top: 20px;">Wish you a wonderful journey with <strong>thrumble.traveller</strong>!</p>
+        <p style="text-align: center; margin-top: 20px;">Wish you a wonderful journey with <strong>{{ $companyName }}</strong>!</p>
+        @if(config('branding.powered_by'))
+            <p style="text-align: center; margin-top: 8px; color: #94a3b8;">{{ config('branding.powered_by') }}</p>
+        @endif
     </div>
 
 </body>

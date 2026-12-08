@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Indian Passport Seva Desk | thrumble.traveller')
+@section('title', 'Indian Passport Seva Desk | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">

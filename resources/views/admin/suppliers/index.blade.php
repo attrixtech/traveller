@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Supplier Partners & Vendors | thrumble.traveller')
+@section('title', 'Supplier Partners & Vendors | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">

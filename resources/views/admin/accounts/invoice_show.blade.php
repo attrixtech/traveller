@@ -45,10 +45,12 @@
 
             <div class="sm:text-right">
                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Issued By (Tour Operator)</p>
-                <h3 class="font-bold text-slate-900 text-base mt-1">thrumble.traveller</h3>
-                <p class="text-slate-600 mt-0.5">Connaught Place, New Delhi - 110001</p>
-                <p class="text-slate-700 font-bold mt-1">GSTIN: 07AAACB1234F1Z9 &bull; State: Delhi (07)</p>
-                <p class="text-teal-700 font-bold mt-0.5">HSN / SAC Code: 9985 (Tour Operator Services)</p>
+                <h3 class="font-bold text-slate-900 text-base mt-1">{{ \App\Models\Setting::get('company_name') ?: config('branding.name') }}</h3>
+                <p class="text-slate-600 mt-0.5">{{ \App\Models\Setting::get('company_address') ?: \App\Support\CountryProfile::fullAddress() }}</p>
+                @if(\App\Models\Setting::get('company_gstin') ?: \App\Support\CountryProfile::taxId())
+                <p class="text-slate-700 font-bold mt-1">{{ \App\Support\CountryProfile::taxIdLabel() }}: {{ \App\Models\Setting::get('company_gstin') ?: \App\Support\CountryProfile::taxId() }}</p>
+                @endif
+                <p class="text-teal-700 font-bold mt-0.5">Phone: {{ \App\Models\Setting::get('company_phone') ?: \App\Support\CountryProfile::phone() }}</p>
             </div>
         </div>
 
@@ -61,7 +63,7 @@
                         <th class="py-3 px-4">Description of Service</th>
                         <th class="py-3 px-4">SAC Code</th>
                         <th class="py-3 px-4 text-center">Qty</th>
-                        <th class="py-3 px-4 text-right">Taxable Amount (INR)</th>
+                        <th class="py-3 px-4 text-right">Taxable Amount ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -72,7 +74,7 @@
                         </td>
                         <td class="py-4 px-4 font-mono font-semibold text-slate-700">9985</td>
                         <td class="py-4 px-4 text-center font-semibold">1</td>
-                        <td class="py-4 px-4 text-right font-bold text-slate-900">₹{{ number_format($invoice->subtotal, 2) }}</td>
+                        <td class="py-4 px-4 text-right font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->subtotal, 2) }}</td>
                     </tr>
                 </tbody>
             </table>
@@ -83,27 +85,27 @@
             <div class="w-full sm:w-80 space-y-2 text-xs">
                 <div class="flex justify-between text-slate-600">
                     <span>Taxable Subtotal:</span>
-                    <span class="font-bold text-slate-800">₹{{ number_format($invoice->subtotal, 2) }}</span>
+                    <span class="font-bold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->subtotal, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
                     <span>CGST (2.5%):</span>
-                    <span class="font-bold text-slate-800">₹{{ number_format($invoice->cgst_amount, 2) }}</span>
+                    <span class="font-bold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->cgst_amount, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-slate-600">
                     <span>SGST (2.5%):</span>
-                    <span class="font-bold text-slate-800">₹{{ number_format($invoice->sgst_amount, 2) }}</span>
+                    <span class="font-bold text-slate-800">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->sgst_amount, 2) }}</span>
                 </div>
                 <div class="pt-2 border-t border-slate-200 flex justify-between font-extrabold text-sm text-slate-900">
                     <span>Grand Total:</span>
-                    <span>₹{{ number_format($invoice->total_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->total_amount, 2) }}</span>
                 </div>
                 <div class="flex justify-between text-emerald-700 font-bold">
                     <span>Total Amount Paid:</span>
-                    <span>₹{{ number_format($invoice->paid_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->paid_amount, 2) }}</span>
                 </div>
                 <div class="pt-1.5 border-t border-slate-200 flex justify-between font-extrabold text-sm {{ $invoice->balance_amount > 0 ? 'text-amber-600' : 'text-slate-900' }}">
                     <span>Remaining Balance:</span>
-                    <span>₹{{ number_format($invoice->balance_amount, 2) }}</span>
+                    <span>{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($invoice->balance_amount, 2) }}</span>
                 </div>
             </div>
         </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Luxury Hotel & Resort Reservations - thrumble.traveller')
+@section('title', 'Luxury Hotel & Resort Reservations - ' . config('branding.name'))
 
 @section('content')
 <!-- Hero Section -->
@@ -254,7 +254,7 @@
                                 <div class="text-xs text-slate-500">Benaulim Beach • Private Pool Villa • Spa</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-purple-900">₹14,500</div>
+                                <div class="text-sm font-bold text-purple-900">{{ \App\Support\CountryProfile::currencySymbol() }}14,500</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Free Breakfast</span>
                             </div>
                         </div>
@@ -268,7 +268,7 @@
                                 <div class="text-xs text-slate-500">Lake Pichola • Royal Butler Service</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-purple-900">₹26,999</div>
+                                <div class="text-sm font-bold text-purple-900">{{ \App\Support\CountryProfile::currencySymbol() }}26,999</div>
                                 <span class="text-[10px] text-purple-600 font-semibold">Special B2B</span>
                             </div>
                         </div>
@@ -282,7 +282,7 @@
                                 <div class="text-xs text-slate-500">Snow Mountain Balcony • Bonfire Nights</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-purple-900">₹4,999</div>
+                                <div class="text-sm font-bold text-purple-900">{{ \App\Support\CountryProfile::currencySymbol() }}4,999</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Save 35%</span>
                             </div>
                         </div>
@@ -296,7 +296,7 @@
                                 <div class="text-xs text-slate-500">Heritage Villas • Private Houseboat Stays</div>
                             </div>
                             <div class="text-right">
-                                <div class="text-sm font-bold text-purple-900">₹11,200</div>
+                                <div class="text-sm font-bold text-purple-900">{{ \App\Support\CountryProfile::currencySymbol() }}11,200</div>
                                 <span class="text-[10px] text-emerald-600 font-semibold">Ayurveda Inc.</span>
                             </div>
                         </div>

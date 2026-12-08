@@ -17,8 +17,8 @@
             <h1 class="text-2xl font-bold font-serif text-slate-900">{{ $package->title }}</h1>
             <p class="text-xs text-slate-500 mt-0.5">
                 {{ $package->duration_days }} Days / {{ $package->duration_nights }} Nights
-                &bull; Adult: <span class="font-bold text-slate-900">₹{{ number_format($package->discount_price ?: $package->adult_price, 2) }}</span>
-                &bull; Child: <span class="text-slate-700">₹{{ number_format($package->child_price, 2) }}</span>
+                &bull; Adult: <span class="font-bold text-slate-900">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->discount_price ?: $package->adult_price, 2) }}</span>
+                &bull; Child: <span class="text-slate-700">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($package->child_price, 2) }}</span>
                 &bull; Bookings: <span class="font-bold text-teal-700">{{ $package->bookings->count() }} Pax Trips</span>
             </p>
         </div>
@@ -107,7 +107,7 @@
                                     <td class="py-3 px-6">{{ \Carbon\Carbon::parse($dep->return_date)->format('D, M d, Y') }}</td>
                                     <td class="py-3 px-6 text-center font-semibold">{{ $dep->total_seats }}</td>
                                     <td class="py-3 px-6 text-center font-bold text-emerald-700">{{ $dep->available_seats }}</td>
-                                    <td class="py-3 px-6 font-semibold">{{ $dep->price_override ? '₹' . number_format($dep->price_override) : 'Standard' }}</td>
+                                    <td class="py-3 px-6 font-semibold">{{ $dep->price_override ? \App\Support\CountryProfile::currencySymbol() . number_format($dep->price_override) : 'Standard' }}</td>
                                     <td class="py-3 px-6">
                                         <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase">{{ $dep->status }}</span>
                                     </td>

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Payments Ledger & Cashflow | thrumble.traveller')
+@section('title', 'Payments Ledger & Cashflow | ' . config('branding.name'))
 
 @section('content')
 <div class="space-y-6">
@@ -15,13 +15,13 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Net Collections</span>
-            <div class="text-2xl font-extrabold text-emerald-600 mt-1">₹{{ number_format($totalCollected, 2) }}</div>
+            <div class="text-2xl font-extrabold text-emerald-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalCollected, 2) }}</div>
             <p class="text-[11px] text-slate-400 mt-1">Settled payments credited across all accounts</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Refunds Processed</span>
-            <div class="text-2xl font-extrabold text-rose-600 mt-1">₹{{ number_format($totalRefunded, 2) }}</div>
+            <div class="text-2xl font-extrabold text-rose-600 mt-1">{{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($totalRefunded, 2) }}</div>
             <p class="text-[11px] text-slate-400 mt-1">Cancellations & trip credit chargebacks</p>
         </div>
     </div>
@@ -68,7 +68,7 @@
                         <th class="py-3.5 px-6">Customer / Agent</th>
                         <th class="py-3.5 px-6">Booking Number</th>
                         <th class="py-3.5 px-6">Mode & UTR</th>
-                        <th class="py-3.5 px-6">Amount (INR)</th>
+                        <th class="py-3.5 px-6">Amount ({{ \App\Support\CountryProfile::currencyCode() }})</th>
                         <th class="py-3.5 px-6">Status</th>
                     </tr>
                 </thead>
@@ -95,7 +95,7 @@
                                 <span class="text-[10px] font-mono text-slate-400">{{ $pay->transaction_id }}</span>
                             </td>
                             <td class="py-4 px-6 font-extrabold text-slate-900">
-                                ₹{{ number_format($pay->amount, 2) }}
+                                {{ \App\Support\CountryProfile::currencySymbol() }}{{ number_format($pay->amount, 2) }}
                             </td>
                             <td class="py-4 px-6">
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold 
